@@ -13,10 +13,10 @@
 	
 [PRO License][pro_license]
 
-[getting_started]: https://github.com/zzzprojects/z.testwebsite2/wiki/Home
-[eval]: https://github.com/zzzprojects/z.testwebsite2/wiki/Eval
-[value]: https://github.com/zzzprojects/z.testwebsite2/wiki/Value
-[options_instance]: https://github.com/zzzprojects/z.testwebsite2/wiki/Options-Instance
-[options_global]: https://github.com/zzzprojects/z.testwebsite2/wiki/Options-Global
-[pro_license]: https://github.com/zzzprojects/z.testwebsite2/wiki/PRO-License
+[getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Home
+[eval]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Eval
+[value]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Value
+[options_instance]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Instance
+[options_global]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Global
+[pro_license]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/PRO-License
 [website]: http://eval-sql.net/
