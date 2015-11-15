@@ -61,7 +61,7 @@ BEGIN
 	FROM TableFormula
 END
 ```
-> todo: Add description
+> Impersonate the current execution context under which the routine is executing.
 
 ## DelegateExpiration
 - DelegateExpiration
