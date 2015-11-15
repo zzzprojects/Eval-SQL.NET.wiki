@@ -1,4 +1,5 @@
 ## Code
+**Gets or sets the code or expression to evaluate.**
 - Code(string code)
 - GetCode()
 
@@ -12,6 +13,7 @@ SELECT @result.Code('value.Count').Eval()
 ```
 
 ## Cache
+**Get or sets if the code and delegate should be cached**
 - Cache(bit) // default = 1
 - GetUseCache
 
@@ -44,6 +46,7 @@ END
 ```
 
 ## Impersonate
+**Gets or sets if the code or expression should be evaluated in an impersonate context.**
 - Impersonate(bit) // default = 0
 - GetImpersonate()
 
@@ -58,6 +61,7 @@ BEGIN
 	FROM TableFormula
 END
 ```
+> todo: Add description
 
 ## DelegateExpiration
 - DelegateExpiration
