@@ -3,15 +3,12 @@
 - GetCode()
 
 ```sql
-CREATE PROCEDURE [dbo].[select_formula]
-AS
-BEGIN
-	SELECT  SQLNET::New('x + y')
-		.Val('x', ColumnValueX)
-		.Val('y', ColumnValueY)
-		.Eval()
-	FROM TableFormula
-END
+/* Eval and create a new SQLNET object  */
+DECLARE @sqlnet SQLNET = SQLNET::New('var list = new List<int>() { 1, 2, 3, 4}')
+DECLARE @result SQLNET = @sqlnet.EvalSQLNET()
+
+/* Re-use the value previously resolved in another expressions */
+SELECT @result.Code('value.Count').Eval()
 ```
 
 ## Cache
