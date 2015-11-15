@@ -8,21 +8,21 @@
 Set the SQL_VARIANT value for the parameter name.
 
 ```sql
-SELECT SQLNET::New().SetCode('x+1').Val('x', 2).Eval()
-SELECT SQLNET::New().SetCode('x+1').Value('x', 2).Eval()
-SELECT SQLNET::New().SetCode('x.Length').ValueBinary('x', 0x11).Eval()
-SELECT SQLNET::New().SetCode('"ZZZ " + x').ValueString('x', 'Projects').Eval()
+SELECT SQLNET::New('x+1').Val('x', 2).Eval()
+SELECT SQLNET::New('x+1').Value('x', 2).Eval()
+SELECT SQLNET::New('x.Length').ValueBinary('x', 0x11).Eval()
+SELECT SQLNET::New('"ZZZ " + x').ValueString('x', 'Projects').Eval()
 ```
 > Use ValueString over Val method if the length is greater than 8000.
 
 ## ValueSQLNET
 Set the SQLNET value for the parameter name
 ```sql
-DECLARE @sqlnet SQLNET = SQLNET::New().SetCode('var list = new List<int>() { 1, 2, 3, 4}')
+DECLARE @sqlnet SQLNET = SQLNET::New('var list = new List<int>() { 1, 2, 3, 4}')
 DECLARE @result SQLNET = @sqlnet.EvalSQLNET()
 
 /* SELECT 4 */
-SELECT SQLNET::New().SetCode('x.Count').SetValueSQLNET('x', @result).Eval()
+SELECT SQLNET::New('x.Count').SetValueSQLNET('x', @result).Eval()
 ```
 
 ## GetValue
@@ -36,6 +36,6 @@ SELECT SQLNET::New().SetCode('x.Count').SetValueSQLNET('x', @result).Eval()
 - GetValueTinyInt(string key)
 
 ```sql
-SELECT SQLNET::New().SetValue('x', 1).GetValue('x')
-SELECT SQLNET::New().SetValue('x', 1).GetValueBigInt('x')
+SELECT SQLNET::New('x + 1').SetValue('x', 1).GetValue('x')
+SELECT SQLNET::New('x + 1').SetValue('x', 1).GetValueBigInt('x')
 ```
