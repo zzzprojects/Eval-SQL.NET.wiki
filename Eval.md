@@ -23,11 +23,11 @@ Evaluate the code or expression and return a new SQLNET object with the result i
 
 ```sql
 /* Eval and create a new SQLNET object  */
-DECLARE @sqlnet SQLNET = SQLNET::New().SetCode('var list = new List<int>() { 1, 2, 3, 4}')
+DECLARE @sqlnet SQLNET = SQLNET::New('var list = new List<int>() { 1, 2, 3, 4}')
 DECLARE @result SQLNET = @sqlnet.EvalSQLNET()
 
 /* Re-use the value previously resolved in another expressions */
-SELECT @result.SetCode('value.Count').Eval()
+SELECT @result.Code('value.Count').Eval()
 ```
 
 > This can be VERY useful to optimize the code with REGEX or other object you need to initalize
@@ -37,12 +37,12 @@ Stored Procedures that evaluate code or expression and return a Result Set.
 
 ```sql
 /* SELECT * FROM [desktop files] ORDER BY path */
-DECLARE @sqlnet SQLNET = SQLNET::New().SetImpersonate(1).SetCode('
+DECLARE @sqlnet SQLNET = SQLNET::New('
 var path = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 var dir = new DirectoryInfo(path);
 var files = dir.GetFiles("*.*");
 return files.Select(x => x.FullName).OrderBy(x => x).ToList();
-')
+').Impersonate(1)
 
 /* OUTPUT to client */
 EXEC SQLNET_EvalResultSet @sqlnet
