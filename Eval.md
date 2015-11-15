@@ -16,20 +16,11 @@ DECLARE @variant SQL_VARIANT = @sqlnet.Eval();
 DECLARE @int INT = @sqlnet.EvalInt();
 ```
 
-
-
-### Hey! Where are REAL type?
-Unfortunately, SQL CLR make it very difficult to work with Real type like Money, Decimal and Numeric since we need to know the precision...
-```sql
-DECLARE @sqlnet SQLNET = SQLNET::New('X+Y').Val('X', 1).Val('Y', 2);
-
-DECLARE @variant SQL_VARIANT = @sqlnet.Eval();
-CAST...
-```
-
+> To work with REAL type, use Eval method and cast/convert the result
 
 ## EvalSQLNET
-Evaluate the code and return a new SQLNET object containing the result in the parameter name "value". The result must be a type binary serializable.
+Evaluate the code or expression and return a new SQLNET object with the result in the parameter name "value"
+
 ```sql
 /* Eval and create a new SQLNET object  */
 DECLARE @sqlnet SQLNET = SQLNET::New().SetCode('var list = new List<int>() { 1, 2, 3, 4}')
@@ -39,9 +30,11 @@ DECLARE @result SQLNET = @sqlnet.EvalSQLNET()
 SELECT @result.SetCode('value.Count').Eval()
 ```
 
+> This can be VERY useful to optimize the code with REGEX or other object you need to initalize
+
 ## EXEC SQLNET_EvalResultSet
-Stored Procedures that evaluate the code and return a Result Set.
-You can output the result to the client or insert it in a table like a normal procedure with a SELECT statement.
+Stored Procedures that evaluate code or expression and return a Result Set.
+
 ```sql
 /* SELECT * FROM [desktop files] ORDER BY path */
 DECLARE @sqlnet SQLNET = SQLNET::New().SetImpersonate(1).SetCode('
@@ -59,6 +52,7 @@ DECLARE @files TABLE ( path VARCHAR(255) )
 INSERT  INTO @files
         EXEC SQLNET_EvalResultSet @sqlnet
 ```
+> You can output the result to the client or insert it in a table like a normal procedure with a SELECT statement.
 
 [getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Home
 [eval]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Eval
