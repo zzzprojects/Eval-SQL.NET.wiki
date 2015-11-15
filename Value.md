@@ -15,7 +15,7 @@ SELECT SQLNET::New().SetCode('"ZZZ " + x').ValueString('x', 'Projects').Eval()
 ```
 > Use ValueString over Val method if the length is greater than 8000.
 
-## SetValueSQLNET
+## ValueSQLNET
 Set the SQLNET value for the parameter name
 ```sql
 DECLARE @sqlnet SQLNET = SQLNET::New().SetCode('var list = new List<int>() { 1, 2, 3, 4}')
