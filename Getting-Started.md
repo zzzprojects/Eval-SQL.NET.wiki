@@ -22,9 +22,9 @@
 CREATE PROCEDURE [dbo].[select_formula]
 AS
 BEGIN
-	SELECT  SQLNET::New('x + y')
-		.Val('x', ColumnValueX)
-		.Val('y', ColumnValueY)
+	SELECT  SQLNET::New('X + Y')
+		.Val('X', ColumnValueX)
+		.Val('Y', ColumnValueY)
 		.Eval()
 	FROM TableFormula
 END
