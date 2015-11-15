@@ -17,7 +17,7 @@
 	
 [PRO License][pro_license]
 
-[getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Home
+[getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Getting-Started
 [eval]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Eval
 [value]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Value
 [syntax_supported]: https://github.com/zzzprojects/Eval-Expression.NET/wiki/Syntax-Supported
