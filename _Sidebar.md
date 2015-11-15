@@ -22,4 +22,5 @@
 [options_instance]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Instance
 [options_global]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Global
 [pro_license]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/PRO-License
+[pro_external]: http://eval-sql.net/#pro
 [website]: http://eval-sql.net/
