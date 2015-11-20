@@ -1,6 +1,6 @@
-Website: [http://eval-sql.net/][website]
+Need more info? sales@zzzprojects.com
 
-Have question, comment? sales@zzzprojects.com
+Website: [http://eval-sql.net/][website]
 
 [getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Home
 [eval]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Eval
