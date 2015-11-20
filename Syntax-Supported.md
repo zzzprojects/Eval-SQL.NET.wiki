@@ -1,4 +1,4 @@
-**Eval SQL.NET** use the **[Compiler Expression.NET](https://github.com/zzzprojects/Eval-Expression.NET/wiki/Syntax-Supported)** to compile the code. This compiler is the most advanced compiler in the market.
+**Eval SQL.NET** use the **[Compiler Expression.NET](https://github.com/zzzprojects/Compiler-Expression.NET)** to compile the code. This compiler is the most advanced compiler in the market.
 
 **Support:**
 - All C# Keywords ([MSDN Documentation](https://msdn.microsoft.com/en-us/library/x53a06bb.aspx))
@@ -32,4 +32,4 @@ Not only you have access to full C# Syntax but you have also access to C# Plus.N
     - Not Equal (Alternative)
     - Optional Member
 
-Learn more about all **[Compiler Expression.NET](https://github.com/zzzprojects/Eval-Expression.NET/wiki/Syntax-Supported)** features.
+Learn more about all **[Compiler Expression.NET](https://github.com/zzzprojects/Compiler-Expression.NET)** features.
