@@ -6,9 +6,10 @@
 
 [Value][value]
 
+[Options][options_instance]
+
 **Advanced**
 
-- [Options][options_instance]
 - [EvalManager][evalmanager]
 
 [What's supported?][syntax_supported]
