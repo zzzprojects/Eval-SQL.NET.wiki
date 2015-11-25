@@ -19,6 +19,8 @@ BEGIN
 	DECLARE @isValid BIT = SQLNET::AddLicense('[LicenseName]', '[LicenseKey]')
 END
 
+-- Automatically called if the Eval SQL.NET has not been used yet,
+-- otherwise require manual action
 -- EXEC SQLNET_GlobalConfiguration
 ```
 
