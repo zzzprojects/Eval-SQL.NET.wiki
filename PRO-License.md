@@ -13,7 +13,11 @@ Learn more about the **[PRO Version][pro_external]**
 ## Setup License
 Upon purchase completion, an email will be sent with your license key information.
 ```sql
-todo:
+ALTER PROCEDURE SQLNET_GlobalConfiguration
+AS
+BEGIN
+	DECLARE @isValid BIT = SQLNET::AddLicense('[LicenseName]', '[LicenseKey]')
+END
 ```
 
 
