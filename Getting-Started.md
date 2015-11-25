@@ -38,7 +38,7 @@ END
 
 ## Requirement
 - SQL 2012+
-- .NET Framework 4.0+ installed
+- Framework .NET 4.0+ installed
 - Enable SQL CLR
 
 [getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Home
