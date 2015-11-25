@@ -11,7 +11,7 @@ BEGIN
 	DECLARE @isValid BIT = SQLNET::AddLicense('[LicenseName]', '[LicenseKey]')
 
 	SELECT SQLNET::New('
-EvalManager.DefaultContext.RegisterAlias("MyMath", "Math");')
+EvalManager.DefaultContext.RegisterAlias("MyMath", "Math");
 return true;
 ').Eval()
 END
