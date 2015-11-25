@@ -1,5 +1,5 @@
 ## Value
-**Set a value for a specific key. If the key already exists, the value is overridden.**
+**Add or update a value associated with the specified key.**
 - Val(string key, object value)
 - Value(string, object value)
 - ValueBinary(string key, byte[] value)
