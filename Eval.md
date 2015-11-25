@@ -29,7 +29,7 @@ DECLARE @result SQLNET = @sqlnet.EvalSQLNET()
 SELECT @result.Code('value.Count').Eval()
 ```
 
-> This can be VERY useful to optimize the code with REGEX or other object you need to initialize
+> Useful to optimize code with object initialization like Regex 
 
 ## EXEC SQLNET_EvalResultSet
 Stored Procedures that evaluate code or expression and return a Result Set.
