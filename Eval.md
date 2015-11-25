@@ -51,7 +51,7 @@ DECLARE @files TABLE ( path VARCHAR(255) )
 INSERT  INTO @files
         EXEC SQLNET_EvalResultSet @sqlnet
 ```
-> You can output the result to the client or insert it in a table like a normal procedure with a SELECT statement.
+> You can output the result to the client or insert it in a table like a normal procedure.
 
 [getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Home
 [eval]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Eval
