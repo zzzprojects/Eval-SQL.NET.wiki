@@ -35,21 +35,22 @@ SELECT @result.Code('value.Count').Eval()
 Stored Procedures that evaluate code or expression and return a Result Set.
 
 ```sql
-/* SELECT * FROM [desktop files] ORDER BY path */
-DECLARE @sqlnet SQLNET = SQLNET::New('
-var path = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
-var dir = new DirectoryInfo(path);
-var files = dir.GetFiles("*.*");
-return files.Select(x => x.FullName).OrderBy(x => x).ToList();
-').Impersonate()
+CREATE PROCEDURE [dbo].[select_directiry_files] @PATH VARCHAR(255)
+AS
+BEGIN
+    DECLARE @sqlnet SQLNET = SQLNET::New('
+    var dir = new DirectoryInfo(PATH);
+    return dir.GetFiles("*.*").Select(x => x.FullName).OrderBy(x => x).ToList();')
+    .Val('PATH', @PATH)
 
-/* OUTPUT to client */
-EXEC SQLNET_EvalResultSet @sqlnet
+	/* OUTPUT to client */
+	EXEC SQLNET_EvalResultSet @sqlnet
 
-/* OUTPUT in a table variable */
-DECLARE @files TABLE ( path VARCHAR(255) )
-INSERT  INTO @files
-        EXEC SQLNET_EvalResultSet @sqlnet
+	/* OUTPUT in a table variable */
+	DECLARE @files TABLE ( path VARCHAR(255) )
+	INSERT  INTO @files
+			EXEC SQLNET_EvalResultSet @sqlnet
+END
 ```
 > You can output the result to the client or insert it in a table like a normal procedure.
 
