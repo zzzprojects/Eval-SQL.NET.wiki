@@ -8,7 +8,7 @@ Under some circumstances, you may want to change the EvalContext default behavio
 TBD
 ```
 
->Learn more about customize on Eval Expression.NET Wiki:
+>Learn more about EvalContext customization on Eval Expression.NET Wiki:
 - [EvalContext - Register & Unregister](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Register-&-Unregister)
 - [EvalContext - Options](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Options)
 
