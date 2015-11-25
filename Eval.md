@@ -26,11 +26,11 @@ Evaluate the code or expression and return a new SQLNET object with the result i
 DECLARE @sqlnet SQLNET = SQLNET::New('var list = new List<int>() { 1, 2, 3, 4}')
 DECLARE @result SQLNET = @sqlnet.EvalSQLNET()
 
-/* Re-use the value previously resolved in another expressions */
+/* Use value resolved from a previous expression */
 SELECT @result.Code('value.Count').Eval()
 ```
 
-> This can be VERY useful to optimize the code with REGEX or other object you need to initalize
+> This can be VERY useful to optimize the code with REGEX or other object you need to initialize
 
 ## EXEC SQLNET_EvalResultSet
 Stored Procedures that evaluate code or expression and return a Result Set.
