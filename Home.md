@@ -8,12 +8,12 @@
 
 [Value][value]
 
-[What's supported?][syntax_supported]
-
 **Advanced**
 
 - [Options][options_instance]
 - [Global Options][options_global]
+
+[What's supported?][syntax_supported]
 	
 [PRO License][pro_license]
 
