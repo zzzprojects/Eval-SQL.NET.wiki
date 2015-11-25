@@ -41,7 +41,7 @@ var path = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 var dir = new DirectoryInfo(path);
 var files = dir.GetFiles("*.*");
 return files.Select(x => x.FullName).OrderBy(x => x).ToList();
-').Impersonate(1)
+').Impersonate()
 
 /* OUTPUT to client */
 EXEC SQLNET_EvalResultSet @sqlnet
