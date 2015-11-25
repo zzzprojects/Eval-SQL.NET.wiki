@@ -14,9 +14,8 @@ DECLARE @sqlnet SQLNET = SQLNET::New('X+Y').Val('X', 1).Val('Y', 2);
 
 DECLARE @variant SQL_VARIANT = @sqlnet.Eval();
 DECLARE @int INT = @sqlnet.EvalInt();
+DECLARE @decimal DECIMAL(18, 2) = CAST(@sqlnet.Eval() AS DECIMAL(18, 2))
 ```
-
-> To work with REAL type, use Eval method and cast/convert the result
 
 ## EvalSQLNET
 Evaluate the code or expression and return a new SQLNET object with the result in the parameter name "value"
