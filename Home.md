@@ -8,10 +8,11 @@
 
 [Value][value]
 
+[Options][options_instance]
+
 **Advanced**
 
-- [Options][options_instance]
-- [Global Options][options_global]
+- [EvalManager][evalmanager]
 
 [What's supported?][syntax_supported]
 	
@@ -22,6 +23,7 @@
 [value]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Value
 [syntax_supported]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Syntax-Supported
 [options_instance]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Instance
-[options_global]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Global
+[evalmanager]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/EvalManager
 [pro_license]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/PRO-License
+[pro_external]: http://eval-sql.net/#pro
 [website]: http://eval-sql.net/
