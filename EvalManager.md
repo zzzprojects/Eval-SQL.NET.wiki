@@ -1,29 +1,25 @@
-## Cache
-- UseCache(bit) // default = 1
+## DefaultContext
+**The default context is used to evaluate code or expression**
+
+Under some circumstances, you may want to change the EvalContext default behavior:
+- Make member case insensitive
+- Register a custom type, constant or variable
 
 ```sql
 TBD
 ```
 
-## Impersonate
-By default, all code and expression are evaluated
+## SlidingExpirationDelegate
+**Sets a span of time within which a delegate must be accessed before it evicted from the cache**
+
 - Impersonate(bit) // default = 0
 ```sql
 TBD
 ```
 
-## DelegateExpiration
-By default, delegate expire after 24h without 
+## SlidingExpirationItem
+**Sets a span of time within which an item must be accessed before it evicted from the cache**
 - DelegateExpiration
-```sql
-TBD
-```
-
-## ObjectExpiration
-By default, object expire 5 minutes after the last access.
-This is due to make Dispose method optional
-
-- ObjectExpiration
 ```sql
 TBD
 ```
