@@ -5,7 +5,18 @@ Under some circumstances, you may want to change the EvalContext default behavio
 
 
 ```sql
-TBD
+ALTER PROCEDURE SQLNET_GlobalConfiguration
+AS
+BEGIN
+	DECLARE @isValid BIT = SQLNET::AddLicense('[LicenseName]', '[LicenseKey]')
+
+	SELECT SQLNET::New('
+EvalManager.DefaultContext.RegisterAlias("MyMath", "Math");')
+return true;
+').Eval()
+END
+
+-- EXEC SQLNET_GlobalConfiguration
 ```
 
 >Learn more about EvalContext customization on Eval Expression.NET Wiki:
@@ -16,12 +27,34 @@ TBD
 **Sets a span of time within which a delegate must be accessed before it evicted from the cache**
 
 ```sql
-TBD
+ALTER PROCEDURE SQLNET_GlobalConfiguration
+AS
+BEGIN
+	DECLARE @isValid BIT = SQLNET::AddLicense('[LicenseName]', '[LicenseKey]')
+
+	SELECT SQLNET::New('
+EvalManager.SlidingExpirationDelegate = TimeSpan.FromHours(3);
+return true;
+').Eval()
+END
+
+-- EXEC SQLNET_GlobalConfiguration
 ```
 
 ## SlidingExpirationItem
 **Sets a span of time within which an item must be accessed before it evicted from the cache**
 
 ```sql
-TBD
+ALTER PROCEDURE SQLNET_GlobalConfiguration
+AS
+BEGIN
+	DECLARE @isValid BIT = SQLNET::AddLicense('[LicenseName]', '[LicenseKey]')
+
+	SELECT SQLNET::New('
+EvalManager.SlidingExpirationItem = TimeSpan.FromMinutes(1);
+return true;
+').Eval()
+END
+
+-- EXEC SQLNET_GlobalConfiguration
 ```
