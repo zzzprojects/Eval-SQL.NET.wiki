@@ -1,40 +1,39 @@
-## AutoDispose
-
-## Code
-**Gets or sets the code or expression to evaluate.**
-- Code(string code)
-- GetCode()
+## AutoDispose()
+**AutoDispose object and delegate from the cache after the code has been evaluated.**
 
 ```sql
-/* Eval and create a new SQLNET object  */
-DECLARE @sqlnet SQLNET = SQLNET::New('var list = new List<int>() { 1, 2, 3, 4}')
-DECLARE @result SQLNET = @sqlnet.EvalSQLNET()
-
-/* Re-use the value previously resolved in another expressions */
-SELECT @result.Code('value.Count').Eval()
+DECLARE @result INT = SQLNET::New('1+2').AutoDispose().EvalInt()
 ```
 
-## Dispose
-- Dispose()
-- DisposeAll()
+## Code(string code)
+**Sets the code or expression to evaluate.**
+
+```sql
+DECLARE @sqlnet SQLNET = SQLNET::New('')
+DECLARE @result INT = @sqlnet.SetCode('1+2').EvalInt()
+```
+
+## Dispose()
+**Dispose object and delegate from the cache**
 
 ```sql
 CREATE PROCEDURE [dbo].[select_formula]
 AS
 BEGIN
-	SELECT  SQLNET::New('x + y')
+	DECLARE @sqlnet SQLNET = SQLNET::New('x + y')
+	
+	SELECT  @sqlnet
 		.Val('x', ColumnValueX)
 		.Val('y', ColumnValueY)
 		.Eval()
 	FROM TableFormula
+	
+	@sqlnet.Dispose()
 END
 ```
 
-## Impersonate
+## Impersonate()
 **Gets or sets if the code or expression should be evaluated in an impersonate context.**
-- Impersonate(bit) // default = 0
-- GetImpersonate()
-
 ```sql
 CREATE PROCEDURE [dbo].[select_formula]
 AS
