@@ -16,7 +16,7 @@ SELECT SQLNET::New('"ZZZ " + x').ValueString('x', 'Projects').Eval()
 > Use ValueString over Val method if the length is greater than 8000.
 
 ## ValueSQLNET
-Add or update a value associated with the specified key.
+**Add or update a value associated with the specified key. The parameter "value" from the previously resolved expression is used.**
 ```sql
 DECLARE @sqlnet SQLNET = SQLNET::New('var list = new List<int>() { 1, 2, 3, 4}')
 DECLARE @result SQLNET = @sqlnet.EvalSQLNET()
