@@ -5,6 +5,8 @@
 DECLARE @result INT = SQLNET::New('1+2').AutoDispose().EvalInt()
 ```
 
+> Don't worry, we have you covered! Delegate and Item are automatically disposed after a period of time without any use.
+
 ## Code(string code)
 **Sets the code or expression to evaluate.**
 
@@ -31,6 +33,9 @@ BEGIN
 	@sqlnet.Dispose()
 END
 ```
+
+> Don't worry, we have you covered! Delegate and Item are automatically disposed after a period of time without any use.
+
 
 ## Impersonate()
 **Gets or sets if the code or expression should be evaluated in an impersonate context.**
