@@ -34,11 +34,11 @@ END
 ## Download
 **[SQLNET.zip](https://github.com/zzzprojects/Eval-SQL.NET/releases) <sub>(~525 KB)</sub>** 
 
-*FREE Version - up to 50 characters
+*FREE Version limited to 50 characters
 
 ## Requirement
 - SQL 2012+
-- .NET Framework 4+ installed
+- .NET Framework 4.0+ installed
 - Enable SQL CLR
 
 [getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Home
