@@ -18,6 +18,8 @@ AS
 BEGIN
 	DECLARE @isValid BIT = SQLNET::AddLicense('[LicenseName]', '[LicenseKey]')
 END
+
+-- EXEC SQLNET_GlobalConfiguration
 ```
 
 
