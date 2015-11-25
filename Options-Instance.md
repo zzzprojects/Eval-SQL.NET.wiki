@@ -40,14 +40,22 @@ END
 ## Impersonate()
 **Gets or sets if the code or expression should be evaluated in an impersonate context.**
 ```sql
-CREATE PROCEDURE [dbo].[select_formula]
+CREATE PROCEDURE [dbo].[select_directiry_files] @PATH VARCHAR(255)
 AS
 BEGIN
-	SELECT  SQLNET::New('x + y')
-		.Val('x', ColumnValueX)
-		.Val('y', ColumnValueY)
-		.Eval()
-	FROM TableFormula
+    DECLARE @sqlnet SQLNET = SQLNET::New('
+    var dir = new DirectoryInfo(PATH);
+    return dir.GetFiles("*.*").Select(x => x.FullName).OrderBy(x => x).ToList();')
+    .Val('PATH', @PATH)
+	.Impersonate()
+
+	/* OUTPUT to client */
+	EXEC SQLNET_EvalResultSet @sqlnet
+
+	/* OUTPUT in a table variable */
+	DECLARE @files TABLE ( path VARCHAR(255) )
+	INSERT  INTO @files
+			EXEC SQLNET_EvalResultSet @sqlnet
 END
 ```
 > Impersonate the current execution context under which the routine is executing.
