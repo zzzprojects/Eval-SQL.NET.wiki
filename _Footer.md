@@ -1,11 +1,21 @@
-Need more info? sales@zzzprojects.com
+## More Projects
 
-Website: [http://eval-sql.net/][website]
+**Entity Framework**
+- [Entity Framework Extensions](http://www.zzzprojects.com/products/dotnet-development/entity-framework-extensions/)
+- [Entity Framework Plus](https://github.com/zzzprojects/EntityFramework-Plus)
 
-[getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Home
-[eval]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Eval
-[value]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Value
-[options_instance]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Instance
-[options_global]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Global
-[pro_license]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/PRO-License
-[website]: http://eval-sql.net/
+**Bulk Operations**
+- [NET Entity Framework Extensions](http://www.zzzprojects.com/products/dotnet-development/entity-framework-extensions/)
+- [NET Bulk Operations](http://www.zzzprojects.com/products/dotnet-development/bulk-operations/)
+
+**Expression Evaluator**
+- [Eval SQL.NET](https://github.com/zzzprojects/Eval-SQL.NET)
+- [Eval Expression.NET](https://github.com/zzzprojects/Eval-Expression.NET)
+
+**Others**
+- [Extension Methods Library](https://github.com/zzzprojects/Z.ExtensionMethods/)
+- [LINQ Async](https://github.com/zzzprojects/Linq-AsyncExtensions)
+
+**Need more info?** info@zzzprojects.com
+
+Contact our outstanding customer support for any request. We usually answer within the next business day, hour, or minutes!
