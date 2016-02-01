@@ -144,7 +144,7 @@ AS
         RETURN
           SQLNET::New('
 var dt = new DataTable();
-var s = "Data Source=XPS8700;Initial Catalog=SqlServerEval_Debug;Integrated Security=True;";
+var s = "Data Source=XPS8700;Initial Catalog=SqlServerEval_Debug;Integrated Security=True";
 using(var connection = new SqlConnection(s))
 {
 	connection.Open();
