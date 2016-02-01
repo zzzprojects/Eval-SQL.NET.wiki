@@ -47,8 +47,8 @@ var dir = new DirectoryInfo(path);
 return dir.GetFiles("*.*").Select(x => x.FullName).OrderBy(x => x).ToList();')
     .Impersonate()
 
+-- SELECT * FROM DesktopFiles ORDER BY File.Fullname
 EXEC dbo.SQLNET_EvalResultSet @sqlnet
-```
 > You can output the result to the client or insert it in a table like a normal procedure.
 
 ## EvalTVF
