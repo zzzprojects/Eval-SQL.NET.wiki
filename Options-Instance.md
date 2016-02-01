@@ -47,6 +47,7 @@ var dir = new DirectoryInfo(path);
 return dir.GetFiles("*.*").Select(x => x.FullName).OrderBy(x => x).ToList();')
     .Impersonate()
 
+-- SELECT * FROM DesktopFiles ORDER BY File.Fullname
 EXEC dbo.SQLNET_EvalResultSet @sqlnet
 ```
 > Impersonate the current execution context under which the routine is executing.
