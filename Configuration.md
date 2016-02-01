@@ -25,32 +25,19 @@ return true;
 END
 ```
 
-## Register & Unregister
+## Configuration Register & Unregister
 - [EvalContext - Register & Unregister](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Register-&-Unregister)
+
+## Configuration Options
 - [EvalContext - Options](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Options)
 
-## ExpireCacheDelay
+## Configuration.ExpireCacheDelay
 Sets a span of time within the next time the ExpireCache method is invoked to evict inactive cache item.
 
-## SlidingExpirationDelegate
+## Configuration.SlidingExpirationDelegate
 Sets a span of time within which a delegate must be accessed before it evicted from the cache
 
-```sql
-ALTER PROCEDURE SQLNET_GlobalConfiguration
-AS
-BEGIN
-	DECLARE @isValid BIT = SQLNET::AddLicense('[LicenseName]', '[LicenseKey]')
-
-	SELECT SQLNET::New('
-EvalManager.SlidingExpirationDelegate = TimeSpan.FromHours(3);
-return true;
-').Eval()
-END
-
--- EXEC SQLNET_GlobalConfiguration
-```
-
-## SlidingExpirationItem
+## Configuration.SlidingExpirationItem
 Sets a span of time within which an item must be accessed before it evicted from the cache
 
 ```sql
