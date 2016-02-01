@@ -137,16 +137,15 @@ You need to “EXECUTE” a string within a function but you receive the SQL err
 Eval SQL.NET makes it possible to run “EXECUTE” and evaluate dynamic expressions within a T-SQL function.
 
 ```sql
-CREATE FUNCTION [dbo].[fn_Exec_Count] ( @sql VARCHAR(8000) )
+ALTER FUNCTION [dbo].[fn_Exec_Count] ( @sql VARCHAR(8000) )
 RETURNS INT
 AS
     BEGIN
         RETURN
           SQLNET::New('
 var dt = new DataTable();
-var connectionString = @"Data Source=XPS8700;Initial Catalog=SqlServerEval_Debug;
-                         Integrated Security=True;"
-using(var connection = new SqlConnection(connectionString))
+var s = "Data Source=XPS8700;Initial Catalog=SqlServerEval_Debug;Integrated Security=True;";
+using(var connection = new SqlConnection(s))
 {
 	connection.Open();
 
@@ -162,9 +161,10 @@ using(var connection = new SqlConnection(connectionString))
 
     END
 
--- SELECT ''
-SELECT  dbo.fn_Exec_Count('SELECT 1 UNION SELECT 2')
+	GO
 
+-- SELECT 2
+SELECT  dbo.fn_Exec_Count('SELECT 1 UNION SELECT 2')
 ```
 
 > Using this feature is highly **NOT RECOMMANDED**.
