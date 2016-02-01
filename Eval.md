@@ -10,12 +10,13 @@ Evaluate the code or expression and return the result.
 - _EvalTinyInt_
 
 ```sql
-DECLARE @sqlnet SQLNET = SQLNET::New('X+Y').Val('X', 1).Val('Y', 2);
+DECLARE @sqlnet SQLNET = SQLNET::New('x+y').Val('x', 1).Val('y', 2);
 
 DECLARE @value_variant SQL_VARIANT = @sqlnet.Eval();
 DECLARE @value_int INT = @sqlnet.EvalInt();
 DECLARE @value_decimal DECIMAL(18, 2) = CAST(@sqlnet.Eval() AS DECIMAL(18, 2))
 
+-- SELECT 3, 3, 3.00
 SELECT @value_variant, @value_int, @value_decimal
 ```
 
