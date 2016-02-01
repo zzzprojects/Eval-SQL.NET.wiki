@@ -49,10 +49,10 @@ EXEC dbo.SQLNET_EvalResultSet @sqlnet
 ```
 > You can output the result to the client or insert it in a table like a normal procedure.
 
-[getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Home
-[eval]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Eval
-[value]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Value
-[options_instance]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Instance
-[options_global]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Global
-[pro_license]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/PRO-License
-[website]: http://eval-sql.net/
+## EvalTVF
+Evaluate the code or expression from a Table-Valued Function (TVF).
+- SQLNET_EvalTVF_1 _(return 1 SQL_VARIANT column)_
+- SQLNET_EvalTVF_2 _(return 2 SQL_VARIANT columns)_
+- SQLNET_EvalTVF_3 _(return 3 SQL_VARIANT columns)_
+- SQLNET_EvalTVF_4 _(return 4 SQL_VARIANT columns)_
+- SQLNET_EvalTVF_5 _(return 5 SQL_VARIANT columns)_
