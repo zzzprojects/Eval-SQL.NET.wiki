@@ -6,17 +6,18 @@ AS
 BEGIN
     -- The procedure is automatically called when the server restart/assembly load
     -- If the assembly is already loaded, a manual execution is required
-	-- EXEC SQLNET_Configuration
+    -- EXEC SQLNET_Configuration
 	DECLARE @isValid BIT = SQLNET::AddLicense('[LicenseName]', '[LicenseKey]')
 
 	-- SELECT 1
 	SELECT @isValid
 
-	SELECT SQLNET::New('
-EvalManager.DefaultContext.RegisterAlias("MyMath", "Math");
-Evalmanager.ExpireCacheDelay = TimeSpan.FromMinutes(5);
-EvalManager.SlidingExpirationDelegate = TimeSpan.FromHours(3);
-EvalManager.SlidingExpirationItem = TimeSpan.FromMinutes(1);
+	-- SELECT 1
+    SELECT SQLNET::New('
+EvalManager.Configuration.RegisterAlias("MyMath", "Math");
+EvalManager.Configuration.ExpireCacheDelay = TimeSpan.FromMinutes(5);
+EvalManager.Configuration.SlidingExpirationDelegate = TimeSpan.FromHours(3);
+EvalManager.Configuration.SlidingExpirationItem = TimeSpan.FromMinutes(1);
 return true;
 ').Eval()
 
