@@ -10,7 +10,7 @@
 
 **Advanced**
 
-- [SQLNET_GlobalConfiguration][sqlnet_globalconfiguration]
+- [SQLNET_Configuration][sqlnet_configuration]
 - [EvalManager][evalmanager]
 
 **Articles**
@@ -26,7 +26,7 @@
 [value]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Value
 [syntax_supported]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Syntax-Supported
 [options_instance]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Instance
-[sqlnet_globalconfiguration]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/SQLNET_GlobalConfiguration
+[sqlnet_configuration]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/SQLNET_Configuration
 [evalmanager]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/EvalManager
 
 [sql_server_eval]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/SQL-Server-Eval-%7C-Dynamically-evaluate-arithmetic-operation-and-expression-in-SQL
