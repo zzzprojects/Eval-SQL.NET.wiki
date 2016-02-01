@@ -52,10 +52,10 @@ EXEC dbo.SQLNET_EvalResultSet @sqlnet
 ## EvalTVF
 Evaluate the code or expression from a Table-Valued Function (TVF).
 - SQLNET_EvalTVF_1 _(return 1 SQL_VARIANT column)_
-- SQLNET_EvalTVF_2 _(return 2 SQL_VARIANT columns)_
-- SQLNET_EvalTVF_3 _(return 3 SQL_VARIANT columns)_
-- SQLNET_EvalTVF_4 _(return 4 SQL_VARIANT columns)_
-- SQLNET_EvalTVF_5 _(return 5 SQL_VARIANT columns)_
+- SQLNET_EvalTVF_2 _(2 columns)_
+- SQLNET_EvalTVF_3 _(3 columns)_
+- SQLNET_EvalTVF_4 _(4 columns)_
+- SQLNET_EvalTVF_5 _(5 columns)_
 
 ```sql
 CREATE FUNCTION [dbo].[fn_Split]
