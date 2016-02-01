@@ -1,11 +1,8 @@
 ## Quick Links
 
 [Getting Started][getting_started]
-
 [Eval][eval]
-
 [Value][value]
-
 [Options][options_instance]
 
 **Advanced**
