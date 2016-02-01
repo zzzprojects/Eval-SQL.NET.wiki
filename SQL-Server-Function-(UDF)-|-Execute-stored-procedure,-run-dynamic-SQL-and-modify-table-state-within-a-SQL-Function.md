@@ -111,9 +111,31 @@ You need to handle an error with a TRY/CATCH but you receive the SQL error:
 Eval SQL.NET makes it possible to handle errors with TRY/CATCH within a T-SQL function.
 
 ```sql
-...code...
-...code...
-...code...
+CREATE FUNCTION [dbo].[fn_try_catch] ( @x INT, @y INT )
+RETURNS INT
+AS
+    BEGIN
+        RETURN
+          SQLNET::New('
+try
+{
+	return x / y
+}
+catch (Exception ex)
+{
+	return x;
+}
+').Val('x', @x).Val('y', @y).EvalInt()
+
+    END
+GO
+	
+-- SELECT 4
+SELECT  dbo.fn_try_catch(4, 0)
+
+-- SELECT 2
+SELECT  dbo.fn_try_catch(4, 2)
+
 ```
 
 ### SQL Function – Modify table state
