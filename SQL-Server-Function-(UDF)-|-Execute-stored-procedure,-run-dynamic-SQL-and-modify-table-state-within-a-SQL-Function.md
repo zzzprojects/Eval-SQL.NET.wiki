@@ -84,7 +84,7 @@ AS
     BEGIN
         RETURN
           SQLNET::New('
-defaultCommand.CommandText = "Select_Configuration"; 
+defaultCommand.CommandText = "[PROCEDURE_NAME]"; 
 defaultCommand.CommandType = CommandType.StoredProcedure;
 defaultCommand.Parameters.AddWithValue("name", name);
 return defaultCommand.ExecuteScalar();
