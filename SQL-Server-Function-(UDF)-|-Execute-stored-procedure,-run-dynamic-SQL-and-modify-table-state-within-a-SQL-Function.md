@@ -137,10 +137,34 @@ You need to “EXECUTE” a string within a function but you receive the SQL err
 Eval SQL.NET makes it possible to run “EXECUTE” and evaluate dynamic expressions within a T-SQL function.
 
 ```sql
-...code...
-...code...
-...code...
+ALTER FUNCTION [dbo].[fn_Exec_Count] ( @sql VARCHAR(8000) )
+RETURNS INT
+AS
+    BEGIN
+        RETURN
+          SQLNET::New('
+var dt = new DataTable();
+using(var connection = new SqlConnection("Data Source=XPS8700;Initial Catalog=SqlServerEval_Debug;Integrated Security=True;"))
+{
+	connection.Open();
+
+	using(var command = new SqlCommand())
+	{
+		command.Connection = connection;
+		command.CommandText = "EXEC(''" + sql + "'')"; 
+		dt.Load(command.ExecuteReader());
+		return dt.Rows.Count;
+	}
+}
+').Val('sql', @sql).EvalInt()
+
+    END
+
+-- SELECT ''
+SELECT  dbo.fn_Exec_Count('SELECT 1 UNION SELECT 2')
 ```
+
+> Using this feature is highly **NOT RECOMMANDED**.
 
 ## Conclusion
 **Eval SQL.NET** improves T-SQL user defined functions by removing some of their limitations and restrictions. The code is often easier to develop and maintain with C# syntax over complex SQL. 
