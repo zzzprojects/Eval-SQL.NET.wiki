@@ -13,6 +13,19 @@ SELECT SQLNET::New('x.Length').ValueBinary('x', 0x11).Eval()
 SELECT SQLNET::New('"ZZZ " + x').ValueString('x', 'Projects').Eval()
 ```
 
+## Nullable Value
+To use nullable value, declare the type in the key
+
+```sql
+DECLARE @x1 INT = NULL;
+DECLARE @x2 INT = 2;
+
+DECLARE @sqlnet SQLNET = SQLNET::New('x.HasValue ? x.Value + 1 : 0');
+
+SELECT @sqlnet.Val('int? x', @x1).EvalInt()
+SELECT @sqlnet.Val('int? x', @x2).EvalInt()
+```
+
 ## ValueSQLNET
 Add or update a value associated with the specified key. The parameter "value" from the previously resolved expression is used.
 
