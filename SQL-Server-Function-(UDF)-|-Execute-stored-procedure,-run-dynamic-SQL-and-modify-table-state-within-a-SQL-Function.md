@@ -26,8 +26,8 @@ User-Defined Function (UDF) encapsulates code to make it easier to reuse. Howeve
 
 ## Features
 - <a href="#sql-function--better-readability">SQL Function - Better readability</a>
-- <a href="#sql-function--call-stored-procedure">SQL Function - Call stored procedure</a> _(NOT Recommanded)_
 - <a href="#sql-function--error-handling">SQL Function - Error handling</a>
+- <a href="#sql-function--call-stored-procedure">SQL Function - Call stored procedure</a> _(NOT Recommanded)_
 - <a href="#sql-function--modify-table-state">SQL Function - Modify table state</a> _(NOT Recommanded)_
 - <a href="#sql-function--run-dynamic-sql">SQL Function - Run dynamic SQL</a> _(NOT Recommanded)_
 
@@ -67,34 +67,6 @@ SELECT * FROM dbo.fn_Split('1, 2, 3; 4; 5', ',|;')
 For simple code, SQL syntax may work like a charm but when the code's complexity increases, less SQL is best suited for the job. It is designed to write queries, not to create long spaghetti code. We all have seen some functions that could have been written so much easier using another language like C#.
 
 One of the most common function is probably the fn_split function. It’s not that hard to understand but thousands of variance exist and most of them are limited to only one delimiter. Using Eval SQL.NET, the fn_split function takes regular expression to split text which makes it very powerful.
-
-### SQL Function – Call stored procedure
-
-##### Problem
-You need to call a procedure within a function but you receive the SQL error:
-> Only functions and some extended stored procedures can be executed from within a function.
-
-##### Solution
-Eval SQL.NET makes it possible to call stored procedures within a T-SQL function.
-
-```sql
-CREATE FUNCTION [dbo].[fn_CallProcedure] ( )
-RETURNS SQL_VARIANT
-AS
-    BEGIN
-        RETURN SQLNET::New('
-defaultCommand.CommandText = "[PROCEDURE_NAME]"; 
-defaultCommand.CommandType = CommandType.StoredProcedure;
-defaultCommand.Parameters.AddWithValue("name", name);
-return defaultCommand.ExecuteScalar();
-').Val('name', 'zzz').Eval()
-
-    END
-```
-
-> Using this feature is highly **NOT RECOMMANDED**.
-
-### SQL Function – Error handling
 
 ##### Problem
 You need to handle an error with a TRY/CATCH but you receive the SQL error:
@@ -136,6 +108,36 @@ SELECT  dbo.fn_try_catch(4, 0)
 SELECT  dbo.fn_try_catch(4, 2)
 
 ```
+
+### SQL Function – Call stored procedure
+
+##### Problem
+You need to call a procedure within a function but you receive the SQL error:
+> Only functions and some extended stored procedures can be executed from within a function.
+
+##### Solution
+Eval SQL.NET makes it possible to call stored procedures within a T-SQL function.
+
+```sql
+CREATE FUNCTION [dbo].[fn_CallProcedure] ( )
+RETURNS SQL_VARIANT
+AS
+    BEGIN
+        RETURN SQLNET::New('
+defaultCommand.CommandText = "[PROCEDURE_NAME]"; 
+defaultCommand.CommandType = CommandType.StoredProcedure;
+defaultCommand.Parameters.AddWithValue("name", name);
+return defaultCommand.ExecuteScalar();
+').Val('name', 'zzz').Eval()
+
+    END
+```
+
+> Using this feature is highly **NOT RECOMMANDED**.
+
+### SQL Function – Error handling
+
+
 
 ### SQL Function – Modify table state
 
