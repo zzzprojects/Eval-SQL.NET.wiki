@@ -5,7 +5,7 @@ AutoDispose object and delegate from the cache after the code has been evaluated
 DECLARE @result INT = SQLNET::New('1+2').AutoDispose().EvalInt()
 ```
 
-> Don't worry, we have you covered! Delegate and Item are automatically disposed after a period of time without any use.
+> Don't worry, we have you covered! Object and Delegate are automatically disposed after a period of time without activity.
 
 ## Code(string code)
 Sets the code or expression to evaluate.
@@ -30,11 +30,10 @@ FROM TableFormula
 @sqlnet.Dispose()
 ```
 
-> Don't worry, we have you covered! Delegate and Item are automatically disposed after a period of time without any use.
-
+> Don't worry, we have you covered! Object and Delegate are automatically disposed after a period of time without activity.
 
 ## Impersonate()
-Gets or sets if the code or expression should be evaluated in an impersonate context.
+Change the security context to impersonate the credential of the one who runs the T-SQL statements.
 
 ```sql
 -- REQUIRE EXTERNAL_ACCESS permission
