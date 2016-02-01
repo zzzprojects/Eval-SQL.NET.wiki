@@ -12,24 +12,15 @@ Learn more about the **[PRO Version](http://eval-sql.net/#pro)**
 ## Setup License
 Upon purchase completion, an email will be sent with your license key information.
 ```sql
-ALTER PROCEDURE SQLNET_GlobalConfiguration
+CREATE PROCEDURE SQLNET_Configuration
 AS
 BEGIN
+	-- The procedure is automatically called when the server restart / assembly is created
+	-- If the assembly is already loaded, a manual execution is required for the first time
+	-- EXEC SQLNET_Configuration
 	DECLARE @isValid BIT = SQLNET::AddLicense('[LicenseName]', '[LicenseKey]')
+
+	-- SELECT 1
+	SELECT @isValid
 END
-
--- Automatically called if the Eval SQL.NET has not been used yet,
--- otherwise require manual action
--- EXEC SQLNET_GlobalConfiguration
 ```
-
-
-[getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Getting-Started
-[eval]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Eval
-[value]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Value
-[syntax_supported]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Syntax-Supported
-[options_instance]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Instance
-[options_global]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Global
-[pro_license]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/PRO-License
-[pro_external]: http://eval-sql.net/#pro
-[website]: http://eval-sql.net/
