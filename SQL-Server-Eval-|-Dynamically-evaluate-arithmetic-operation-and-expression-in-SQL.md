@@ -13,7 +13,7 @@ There exists multiple partial solutions like using “EXEC(Transact-SQL)” that
 
 **SQL Eval.NET** is a complete solution which, not only lets you evaluate dynamic arithmetic expression, but lets you use the full C# language directly in T-SQL stored procedures, functions and triggers.
 
-```csharp
+```sql
 CREATE PROCEDURE [dbo].[select_formula]
 AS
 BEGIN
@@ -45,7 +45,7 @@ You need to execute a dynamic arithmetic operation specified by a trusted user o
 ##### Solution
 Eval SQL.NET supports C# operators including operators precedence and parenthesis.
 
-```csharp
+```sql
 CREATE PROCEDURE [dbo].[select_scalar]
 AS
 BEGIN
@@ -66,19 +66,34 @@ You need to execute a SQL expression dynamically which requires more than only a
 ##### Solution
 Eval SQL.NET supports C# keywords and features including generic type, lambda expression and LINQ.
 
-```csharp
-CREATE PROCEDURE [dbo].[select_scalar]
+```sql
+CREATE PROCEDURE [dbo].[Select_Switch] @x INT, @y INT, @z INT
 AS
-BEGIN
-   DECLARE @result INT
-   SET @result = SQLNET::New('
-      var list = new List<int>() { X, Y, Z };
-      return list.Where(x => x > 1).Sum();
-   ').Val('X', 1).Val('Y', 2).Val('Z', 3).EvalInt()
+    BEGIN
+        DECLARE @result INT
 
-   -- SELECT 5
-   SELECT @result
-END
+        SET @result = SQLNET::New('
+switch(x)
+{
+	case 1: return y + z;
+	case 2: return y - z;
+	case 3: return y * z;
+}
+   ').Val('x', @x).Val('y', @y).Val('z', @z).EvalInt()
+
+        SELECT  @result
+    END
+
+GO
+
+-- RETURN 5
+EXEC Select_Switch 1, 2, 3
+
+-- RETURN -1
+EXEC Select_Switch 2, 2, 3
+
+-- RETURN 6
+EXEC Select_Switch 3, 2, 3
 ```
 
 ### SQL Eval - Framework class Library
