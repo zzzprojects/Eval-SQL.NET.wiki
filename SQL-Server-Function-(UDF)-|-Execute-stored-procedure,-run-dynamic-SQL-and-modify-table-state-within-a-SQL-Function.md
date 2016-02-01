@@ -115,8 +115,7 @@ CREATE FUNCTION [dbo].[fn_try_catch] ( @x INT, @y INT )
 RETURNS INT
 AS
     BEGIN
-        RETURN
-          SQLNET::New('
+        RETURN SQLNET::New('
 try
 {
 	return x / y
