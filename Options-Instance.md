@@ -2,7 +2,8 @@
 AutoDispose object and delegate from the cache after the code has been evaluated.
 
 ```sql
-DECLARE @result INT = SQLNET::New('1+2').AutoDispose().EvalInt()
+-- SELECT 3
+SELECT SQLNET::New('1+2').AutoDispose().EvalInt()
 ```
 
 > Don't worry, we have you covered! Object and Delegate are automatically disposed after a period of time without activity.
