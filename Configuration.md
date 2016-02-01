@@ -26,10 +26,13 @@ END
 ```
 
 ## Configuration Register & Unregister
+Register or unregister information used by the EvalContext under which the code or expression is compiled.
 
 [EvalContext - Register & Unregister](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Register-&-Unregister)
 
 ## Configuration Options
+Change option used by the EvalContext under which the code or expression is compiled.
+
 [EvalContext - Options](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Options)
 
 ## Configuration.ExpireCacheDelay
