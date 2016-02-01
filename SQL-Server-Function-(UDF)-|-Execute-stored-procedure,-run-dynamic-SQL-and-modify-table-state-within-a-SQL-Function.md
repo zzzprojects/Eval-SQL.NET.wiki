@@ -93,7 +93,7 @@ return defaultCommand.ExecuteScalar();
     END
 ```
 
-> NOT RECOMMENDED!
+> Using this feature is highly **NOT RECOMMANDED**.
 
 ### SQL Function – Error handling
 
