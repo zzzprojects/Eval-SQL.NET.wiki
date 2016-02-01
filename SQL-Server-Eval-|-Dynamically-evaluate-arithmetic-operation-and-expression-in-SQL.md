@@ -78,6 +78,7 @@ switch(x)
 	case 1: return y + z;
 	case 2: return y - z;
 	case 3: return y * z;
+	default: return Convert.ToInt32(y ^^ z); // Pow
 }
    ').Val('x', @x).Val('y', @y).Val('z', @z).EvalInt()
 
@@ -88,12 +89,13 @@ GO
 
 -- RETURN 5
 EXEC Select_Switch 1, 2, 3
-
 -- RETURN -1
 EXEC Select_Switch 2, 2, 3
-
 -- RETURN 6
 EXEC Select_Switch 3, 2, 3
+-- RETURN 8
+EXEC Select_Switch 4, 2, 3
+
 ```
 
 ### SQL Eval - Framework class Library
