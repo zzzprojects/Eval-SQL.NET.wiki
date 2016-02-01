@@ -58,6 +58,8 @@ Evaluate the code or expression from a Table-Valued Function (TVF).
 - SQLNET_EvalTVF_5 _(return 5 SQL_VARIANT columns)_
 
 ```sql
+SELECT * FROM dbo.fn_Split('1, 2, 3, 4, 5', ',')
+
 CREATE FUNCTION [dbo].[fn_Split]
     (
       @s VARCHAR(MAX) ,
