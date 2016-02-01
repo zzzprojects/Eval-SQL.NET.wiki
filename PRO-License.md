@@ -5,7 +5,6 @@ Features | FREE Version | [PRO Version][pro_external]
 ------------ | :-------------: | :-------------:
 Maximum Characters | 50 | Unlimited
 Commercial License | No | Yes
-Royalty-Free | No | Yes
 Support & Upgrades (1 year) | No | Yes
 
 Learn more about the **[PRO Version][pro_external]**
