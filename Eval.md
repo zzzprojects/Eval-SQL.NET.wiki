@@ -39,13 +39,13 @@ SELECT @result.Code('value.Count').Eval()
 Stored Procedures that evaluate code or expression and return a Result Set.
 
 ```sql
-// REQUIRE EXTERNAL_ACCESS permission
+-- REQUIRE EXTERNAL_ACCESS permission
 DECLARE @sqlnet SQLNET = SQLNET::New('
 string path = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
 var dir = new DirectoryInfo(path);
 return dir.GetFiles("*.*").Select(x => x.FullName).OrderBy(x => x).ToList();')
-	.Impersonate()
+    .Impersonate()
 
 EXEC dbo.SQLNET_EvalResultSet @sqlnet
 ```
