@@ -78,25 +78,6 @@ You need to call a procedure within a function but you receive the SQL error:
 Eval SQL.NET makes it possible to call stored procedures within a T-SQL function.
 
 ```sql
-CREATE TABLE ZZZ_Example_Configuration
-    (
-      Name VARCHAR(255) ,
-      Value VARCHAR(255)
-    )
-GO
-INSERT  INTO ZZZ_Example_Configuration
-VALUES  ( 'zzz', 'CustomValue' )
-GO
-CREATE PROCEDURE [dbo].[Select_Configuration] @name VARCHAR(255)
-AS
-    BEGIN
-		-- Make some read...
-        SELECT  MAX(value)
-        FROM    ZZZ_Example_Configuration
-        WHERE   Name = @name
-    END
-GO
-
 CREATE FUNCTION [dbo].[fn_Select_Configuration] ( )
 RETURNS VARCHAR(255)
 AS
@@ -113,9 +94,6 @@ return defaultCommand.ExecuteScalar();
 ').Val('name', 'zzz').EvalString()
 
     END
-
--- SELECT 'CustomValue'
-SELECT dbo.fn_Select_Configuration()
 ```
 
 ### SQL Function – Error handling
