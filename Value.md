@@ -36,7 +36,7 @@ Add or update a value associated with the specified key. The parameter "value" f
 DECLARE @sqlnet SQLNET = SQLNET::New('var list = new List<int>() { 1, 2, 3, 4}')
 DECLARE @result SQLNET = @sqlnet.EvalSQLNET()
 
-/* SELECT 4 */
+-- SELECT 4
 SELECT SQLNET::New('x.Count').ValueSQLNET('x', @result).Eval()
 ```
 
@@ -51,6 +51,9 @@ Gets the value associated with the specified key.
 - GetValueTinyInt(string key)
 
 ```sql
+-- SELECT 1
 SELECT SQLNET::New('x + 1').Val('x', 1).GetValue('x')
+
+-- SELECT 1
 SELECT SQLNET::New('x + 1').Val('x', 1).GetValueBigInt('x')
 ```
