@@ -26,10 +26,10 @@ User-Defined Function (UDF) encapsulates code to make it easier to reuse. Howeve
 
 ## Features
 - <a href="#sql-function--better-readability">SQL Function - Better readability</a>
-- <a href="#sql-function--call-stored-procedure">SQL Function - Call stored procedure</a>
+- <a href="#sql-function--call-stored-procedure">SQL Function - Call stored procedure</a> _(NOT Recommanded)_
 - <a href="#sql-function--error-handling">SQL Function - Error handling</a>
-- <a href="#sql-function--modify-table-state">SQL Function - Modify table state</a>
-- <a href="#sql-function--run-dynamic-sql">SQL Function - Run dynamic SQL</a>
+- <a href="#sql-function--modify-table-state">SQL Function - Modify table state</a> _(NOT Recommanded)_
+- <a href="#sql-function--run-dynamic-sql">SQL Function - Run dynamic SQL</a> _(NOT Recommanded)_
 
 ### SQL Function – Better readability
 
