@@ -56,3 +56,22 @@ Evaluate the code or expression from a Table-Valued Function (TVF).
 - SQLNET_EvalTVF_3 _(return 3 SQL_VARIANT columns)_
 - SQLNET_EvalTVF_4 _(return 4 SQL_VARIANT columns)_
 - SQLNET_EvalTVF_5 _(return 5 SQL_VARIANT columns)_
+
+```sql
+CREATE FUNCTION [dbo].[fn_Split]
+    (
+      @s VARCHAR(MAX) ,
+      @regex VARCHAR(8000) = ','
+    )
+RETURNS @List TABLE ( item VARCHAR(8000) )
+    BEGIN
+        DECLARE @regex_split SQLNET = SQLNET::New('Regex.Split(INPUT, REGEX)')
+		                                     .ValueString('INPUT', @s)
+											 .Val('REGEX', @regex)
+
+        INSERT  INTO @List
+                SELECT  CAST(Value_1 AS VARCHAR(8000))
+                FROM    [dbo].[SQLNET_EvalTVF_1](@regex_split)
+        RETURN
+    END
+```
