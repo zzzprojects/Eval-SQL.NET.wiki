@@ -12,7 +12,9 @@ Sets the code or expression to evaluate.
 
 ```sql
 DECLARE @sqlnet SQLNET = SQLNET::New('')
-DECLARE @result INT = @sqlnet.SetCode('1+2').EvalInt()
+
+-- SELECT 3
+SELECT @sqlnet.Code('1+2').EvalInt()
 ```
 
 ## Dispose()
