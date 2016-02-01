@@ -43,18 +43,3 @@ Sets a span of time within which a delegate must be accessed before it evicted f
 
 ## Configuration.SlidingExpirationItem
 Sets a span of time within which an item must be accessed before it evicted from the cache
-
-```sql
-ALTER PROCEDURE SQLNET_GlobalConfiguration
-AS
-BEGIN
-	DECLARE @isValid BIT = SQLNET::AddLicense('[LicenseName]', '[LicenseKey]')
-
-	SELECT SQLNET::New('
-EvalManager.SlidingExpirationItem = TimeSpan.FromMinutes(1);
-return true;
-').Eval()
-END
-
--- EXEC SQLNET_GlobalConfiguration
-```
