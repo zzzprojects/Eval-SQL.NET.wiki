@@ -1,9 +1,7 @@
 **Optional stored procedure for License and Global configuration**
 
-The stored procedure is automatically called the first time the Eval SQL.NET library is used.
-
 ```sql
-ALTER PROCEDURE SQLNET_GlobalConfiguration
+CREATE PROCEDURE SQLNET_GlobalConfiguration
 AS
 BEGIN
     -- The procedure is automatically called when the server restart/assembly load
