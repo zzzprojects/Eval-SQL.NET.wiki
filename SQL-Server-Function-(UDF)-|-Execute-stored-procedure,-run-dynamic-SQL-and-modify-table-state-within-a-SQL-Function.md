@@ -207,7 +207,7 @@ using(var connection = new SqlConnection(s))
 
     END
 
-	GO
+GO
 
 -- SELECT 2
 SELECT  dbo.fn_Exec_Count('SELECT 1 UNION SELECT 2')
