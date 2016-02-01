@@ -21,7 +21,7 @@ DECLARE @sqlnet SQLNET = SQLNET::New('var list = new List<int>() { 1, 2, 3, 4}')
 DECLARE @result SQLNET = @sqlnet.EvalSQLNET()
 
 /* SELECT 4 */
-SELECT SQLNET::New('x.Count').SetValueSQLNET('x', @result).Eval()
+SELECT SQLNET::New('x.Count').ValueSQLNET('x', @result).Eval()
 ```
 
 ## GetValue
