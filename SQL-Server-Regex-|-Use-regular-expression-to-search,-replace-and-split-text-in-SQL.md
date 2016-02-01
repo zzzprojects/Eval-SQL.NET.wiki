@@ -1,0 +1,123 @@
+## Contents
+- <a href="#introduction">Introduction</a>
+- <a href="#features">Features</a>
+   - <a href="#sql-regex---ismatch">SQL Regex - IsMatch</a>
+   - <a href="#sql-regex---match">SQL Regex - Match</a>
+   - <a href="#sql-regex---matches">SQL Regex - Matches</a>
+   - <a href="#sql-regex---replace">SQL Regex - Replace</a>
+   - <a href="#sql-regex---split">SQL Regex - Split</a>
+- <a href="#conclusion">Conclusion</a>
+
+## Introduction
+Finding or replacing text in SQL is a very frequent scenario. “LIKE” and “PATHINDEX” are often used but, unfortunately, are not close to be as much powerful and offering the same possibilities as regular expression (Regex) does.
+
+**Eval SQL.NET** lets you use and exploit fully C# regular expression features directly in T-SQL stored procedures, functions and triggers. It’s possible to use regex in SQL search condition and select statement.
+
+
+```sql
+CREATE PROCEDURE [dbo].[select_where_regex_filter]
+    @RegexFilter VARCHAR(255)
+AS
+BEGIN
+    DECLARE @sqlnet_filter SQLNET =   
+        SQLNET::New('return Regex.IsMatch(PATH, FILTER)').Val('FILTER', @RegexFilter)
+
+    SELECT  *
+    FROM    TableFile
+    WHERE   @sqlnet_filter.Val('PATH', ColumnPath).Eval() = 1
+END
+```
+
+## Features
+- <a href="#sql-regex---ismatch">SQL Regex - IsMatch</a>
+- <a href="#sql-regex---match">SQL Regex - Match</a>
+- <a href="#sql-regex---matches">SQL Regex - Matches</a>
+- <a href="#sql-regex---replace">SQL Regex - Replace</a>
+- <a href="#sql-regex---split">SQL Regex - Split</a>
+
+### SQL Regex - IsMatch
+##### Problem
+You need to perform a rule validation or search with a condition to find valid/invalid rows but “LIKE” and “PATHINDEX” limitations don’t cover your requirements:
+- Find customer with invalid email
+- Find customer with invalid phone
+- Find customer with invalid website
+- Validate password
+
+##### Solution
+SQL [Regex IsMatch](https://msdn.microsoft.com/en-US/library/system.text.regularexpressions.regex.ismatch.aspx)  indicates whether the regular expression finds a match in the string or not.
+
+```sql
+-- code 1
+-- code 2
+-- code 3
+```
+
+### SQL Regex - Match
+##### Problem
+You need to extract the first occurrence from a string such as user profile description:
+- Extract the first email
+- Extract the first phone
+- Extract the first website
+
+##### Solution
+SQL [Regex Match](https://msdn.microsoft.com/en-US/library/system.text.regularexpressions.regex.match.aspx) searches in a string for the first occurrence of the regular expression and returns the match.
+```sql
+-- code 1
+-- code 2
+-- code 3
+```
+
+### SQL Regex - Matches
+##### Problem
+You need to extract all occurrences from a string such as blog post:
+- Extract all emails
+- Extract all phones
+- Extract all websites
+
+##### Solution
+SQL [Regex Matches](https://msdn.microsoft.com/en-us/library/system.text.regularexpressions.regex.matches.aspx) searches in the string for all occurrences of the regular expression and returns all the matches.
+```sql
+-- code 1
+-- code 2
+-- code 3
+```
+
+### SQL Regex - Replace
+##### Problem
+You need to convert, remove or substitute a text with a specific format:
+- Convert plain url to html link
+- Remove phones
+- Substitute name in text template
+
+##### Solution
+SQL [Regex Replace](https://msdn.microsoft.com/en-us/library/system.text.regularexpressions.regex.replace.aspx) searches for strings that match a regular expression pattern and replaces a value with a replacement string.
+
+```sql
+-- code 1
+-- code 2
+-- code 3
+```
+
+### SQL Regex - Split
+##### Problem
+You need to split a string but the traditional “fn_split” method is limited and doesn’t cover your scenario:
+- Use multiple delimiter
+- Keep the delimiter in value
+- Split the first X occurrences
+
+##### Solution
+SQL [Regex Split](https://msdn.microsoft.com/en-US/library/system.text.regularexpressions.regex.split.aspx) lets you split a string into an array of substrings using a regular expression.
+
+```sql
+-- code 1
+-- code 2
+-- code 3
+```
+
+## Conclusion
+**Eval SQL.NET** offers all advanced C# regular expression features in T-SQL statements and search conditions. Even more, you can use C# syntax to return from SQL what you really want and not only the regex result.
+
+While it should never replace scenarios where pure SQL operators/functions such as “LIKE” and “PATHINDEX” are sufficient, Eval SQL.NET will help you easily cover all unsupported ones.
+
+<a href="https://twitter.com/home?status=Check%20out%20the%20article%20EF%2B%20Query%20Cache!%0Ahttps%3A%2F%2Fgithub.com%2Fzzzprojects%2FEntityFramework-Plus%2Fwiki%2FEF-Query-Cache-%257C-Entity-Framework-Second-Level-Caching%0A%23entityframework%20%23ef5%20%23ef6%20%23ef7" target="_blank"><img height="32" src="http://zzzprojects.com/images/share_twitter.png" alt="Twitter Share"></a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgithub.com%2Fzzzprojects%2FEntityFramework-Plus%2Fwiki%2FEF-Query-Cache-%257C-Entity-Framework-Second-Level-Caching" target="_blank"><img height="32" src="http://zzzprojects.com/images/share_facebook.png" alt="Facebook Share"></a>
