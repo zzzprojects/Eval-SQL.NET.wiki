@@ -26,10 +26,11 @@ END
 ```
 
 ## Configuration Register & Unregister
-- [EvalContext - Register & Unregister](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Register-&-Unregister)
+
+[EvalContext - Register & Unregister](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Register-&-Unregister)
 
 ## Configuration Options
-- [EvalContext - Options](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Options)
+[EvalContext - Options](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Options)
 
 ## Configuration.ExpireCacheDelay
 Sets a span of time within the next time the ExpireCache method is invoked to evict inactive cache item.
