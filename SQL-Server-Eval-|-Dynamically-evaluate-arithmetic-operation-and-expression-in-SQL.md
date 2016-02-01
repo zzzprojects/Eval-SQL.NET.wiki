@@ -91,16 +91,28 @@ You need to execute a code and you know this can be easily done with C# object:
 ##### Solution
 Eval SQL.NET supports all [.NET framework class libraries](https://msdn.microsoft.com/en-us/library/gg145045.aspx) (FCL) that are supported by [SQL CLR Framework Libraries](https://msdn.microsoft.com/en-us/library/ms403279.aspx).
 
-```csharp
-CREATE PROCEDURE [dbo].[select_scalar]
-AS
-BEGIN
-   DECLARE @result INT
-   SET @result = SQLNET::New('Math.Max(X, Y)').Val('X', 1).Val('Y', 2).EvalInt()
+```sql
+CREATE FUNCTION [dbo].[fn_Split]
+    (
+      @input VARCHAR(MAX) ,
+      @pattern VARCHAR(8000) = ','
+    )
+RETURNS @split TABLE ( item VARCHAR(8000) )
+    BEGIN
+        DECLARE @regex_split SQLNET = SQLNET::New('Regex.Split(input, pattern)')
+                                             .ValueString('input', @input)
+                                             .Val('pattern', @pattern)
 
-   -- SELECT 2
-   SELECT @result
-END
+        INSERT  INTO @split
+                SELECT  CAST(Value_1 AS VARCHAR(8000))
+                FROM    [dbo].[SQLNET_EvalTVF_1](@regex_split)
+        RETURN
+    END
+
+GO
+
+-- SPLIT with multiple delimiters (',' and ';')
+SELECT * FROM dbo.fn_Split('1, 2, 3; 4; 5', ',|;')
 ```
 
 ## Conclusion
