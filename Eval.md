@@ -49,6 +49,8 @@ return dir.GetFiles("*.*").Select(x => x.FullName).OrderBy(x => x).ToList();')
 
 -- SELECT * FROM DesktopFiles ORDER BY File.Fullname
 EXEC dbo.SQLNET_EvalResultSet @sqlnet
+```
+
 > You can output the result to the client or insert it in a table like a normal procedure.
 
 ## EvalTVF
