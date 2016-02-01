@@ -24,11 +24,12 @@ SELECT @value_variant, @value_int, @value_decimal
 Evaluate the code or expression and return a new SQLNET object with the result in the parameter name "value"
 
 ```sql
-/* Eval and create a new SQLNET object  */
+-- Eval and create a new SQLNET object
 DECLARE @sqlnet SQLNET = SQLNET::New('var list = new List<int>() { 1, 2, 3, 4}')
 DECLARE @result SQLNET = @sqlnet.EvalSQLNET()
 
-/* Use the value previously resolved */
+-- Use the value previously resolved
+-- SELECT 4
 SELECT @result.Code('value.Count').Eval()
 ```
 
