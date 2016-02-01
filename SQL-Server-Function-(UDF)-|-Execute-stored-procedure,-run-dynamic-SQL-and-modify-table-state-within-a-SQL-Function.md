@@ -125,6 +125,33 @@ You need to insert, update or delete data within a function but you receive the 
 ##### Solution
 Eval SQL.NET makes it possible to modify table state (insert, update and delete) within a T-SQL function.
 
+```sql
+CREATE FUNCTION [dbo].[fn_modify_table_state] ( @sql VARCHAR(8000) )
+RETURNS INT
+AS
+    BEGIN
+        RETURN
+          SQLNET::New('
+var s = "Data Source=XPS8700;Initial Catalog=SqlServerEval_Debug;Integrated Security=True";
+using(var connection = new SqlConnection(s))
+{
+	connection.Open();
+
+	using(var command = new SqlCommand(sql, connection))
+	{
+		return command.ExecuteNonQuery();
+	}
+}
+').Val('sql', @sql).EvalInt()
+
+    END
+
+	GO
+	
+-- SELECT 2
+SELECT  dbo.fn_modify_table_state('
+   UPDATE [TableName] SET Value = -1 WHERE Name = ''zzz''')
+```
 > Using this feature is highly **NOT RECOMMANDED**.
 
 ### SQL Function – Run dynamic SQL
