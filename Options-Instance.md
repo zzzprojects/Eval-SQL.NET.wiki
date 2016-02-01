@@ -1,5 +1,5 @@
 ## AutoDispose()
-**AutoDispose object and delegate from the cache after the code has been evaluated.**
+AutoDispose object and delegate from the cache after the code has been evaluated.
 
 ```sql
 DECLARE @result INT = SQLNET::New('1+2').AutoDispose().EvalInt()
@@ -8,7 +8,7 @@ DECLARE @result INT = SQLNET::New('1+2').AutoDispose().EvalInt()
 > Don't worry, we have you covered! Delegate and Item are automatically disposed after a period of time without any use.
 
 ## Code(string code)
-**Sets the code or expression to evaluate.**
+Sets the code or expression to evaluate.
 
 ```sql
 DECLARE @sqlnet SQLNET = SQLNET::New('')
@@ -16,7 +16,7 @@ DECLARE @result INT = @sqlnet.SetCode('1+2').EvalInt()
 ```
 
 ## Dispose()
-**Dispose object and delegate from the cache**
+Dispose object and delegate from the cache
 
 ```sql
 CREATE PROCEDURE [dbo].[select_formula]
@@ -38,7 +38,8 @@ END
 
 
 ## Impersonate()
-**Gets or sets if the code or expression should be evaluated in an impersonate context.**
+Gets or sets if the code or expression should be evaluated in an impersonate context.
+
 ```sql
 CREATE PROCEDURE [dbo].[select_directiry_files] @PATH VARCHAR(255)
 AS
