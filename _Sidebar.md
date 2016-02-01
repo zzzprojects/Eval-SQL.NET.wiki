@@ -10,7 +10,7 @@
 
 **Advanced**
 
-- [EvalManager][evalmanager]
+- [Configuration][configuration]
 - [SQLNET_Configuration][sqlnet_configuration]
 
 **Articles**
