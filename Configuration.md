@@ -1,5 +1,5 @@
-## DefaultContext
-**The default context is used to evaluate code or expression**
+## Configuration
+The default context is used to evaluate code or expression
 
 Under some circumstances, you may want to change the EvalContext default behavior.
 
@@ -23,8 +23,10 @@ END
 - [EvalContext - Register & Unregister](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Register-&-Unregister)
 - [EvalContext - Options](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Options)
 
+## ExpireCacheDelay
+
 ## SlidingExpirationDelegate
-**Sets a span of time within which a delegate must be accessed before it evicted from the cache**
+Sets a span of time within which a delegate must be accessed before it evicted from the cache
 
 ```sql
 ALTER PROCEDURE SQLNET_GlobalConfiguration
@@ -42,7 +44,7 @@ END
 ```
 
 ## SlidingExpirationItem
-**Sets a span of time within which an item must be accessed before it evicted from the cache**
+Sets a span of time within which an item must be accessed before it evicted from the cache
 
 ```sql
 ALTER PROCEDURE SQLNET_GlobalConfiguration
