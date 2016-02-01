@@ -6,8 +6,8 @@ The stored procedure is automatically called the first time the Eval SQL.NET lib
 ALTER PROCEDURE SQLNET_GlobalConfiguration
 AS
 BEGIN
-	-- The procedure is automatically called when the server restart / assembly is created
-	-- If the assembly is already loaded, a manual execution is required for the first time
+    -- The procedure is automatically called when the server restart/assembly load
+    -- If the assembly is already loaded, a manual execution is required
 	-- EXEC SQLNET_Configuration
 	DECLARE @isValid BIT = SQLNET::AddLicense('[LicenseName]', '[LicenseKey]')
 
