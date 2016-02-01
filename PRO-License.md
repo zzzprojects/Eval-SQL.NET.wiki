@@ -1,13 +1,13 @@
 ## Free VS Pro
-With the free version comes a month long trial of the pro license to let you evaluate all its functonalities without limits.
+Every month, a **[FREE trial](https://github.com/zzzprojects/Eval-SQL.NET/releases)** of the PRO version is available to let you evaluate all its features without limitations.
 
-Features | FREE Version | [PRO Version][pro_external]
+Features | FREE Version | PRO Version
 ------------ | :-------------: | :-------------:
 Maximum Characters | 50 | Unlimited
 Commercial License | No | Yes
 Support & Upgrades (1 year) | No | Yes
 
-Learn more about the **[PRO Version][pro_external]**
+Learn more about the **[PRO Version](http://eval-sql.net/#pro)**
 
 ## Setup License
 Upon purchase completion, an email will be sent with your license key information.
