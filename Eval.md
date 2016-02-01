@@ -27,7 +27,7 @@ Evaluate the code or expression and return a new SQLNET object with the result i
 DECLARE @sqlnet SQLNET = SQLNET::New('var list = new List<int>() { 1, 2, 3, 4}')
 DECLARE @result SQLNET = @sqlnet.EvalSQLNET()
 
-/* Use value resolved from a previous expression */
+/* Use the value previously resolved */
 SELECT @result.Code('value.Count').Eval()
 ```
 
