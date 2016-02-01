@@ -35,6 +35,6 @@ Gets the value associated with the specified key.
 - GetValueTinyInt(string key)
 
 ```sql
-SELECT SQLNET::New('x + 1').SetValue('x', 1).GetValue('x')
-SELECT SQLNET::New('x + 1').SetValue('x', 1).GetValueBigInt('x')
+SELECT SQLNET::New('x + 1').Val('x', 1).GetValue('x')
+SELECT SQLNET::New('x + 1').Val('x', 1).GetValueBigInt('x')
 ```
