@@ -19,19 +19,15 @@ DECLARE @result INT = @sqlnet.SetCode('1+2').EvalInt()
 Dispose object and delegate from the cache
 
 ```sql
-CREATE PROCEDURE [dbo].[select_formula]
-AS
-BEGIN
-	DECLARE @sqlnet SQLNET = SQLNET::New('x + y')
+DECLARE @sqlnet SQLNET = SQLNET::New('x + y')
 	
-	SELECT  @sqlnet
-		.Val('x', ColumnValueX)
-		.Val('y', ColumnValueY)
-		.Eval()
-	FROM TableFormula
-	
-	@sqlnet.Dispose()
-END
+SELECT  @sqlnet
+	.Val('x', ColumnValueX)
+	.Val('y', ColumnValueY)
+	.Eval()
+FROM TableFormula
+
+@sqlnet.Dispose()
 ```
 
 > Don't worry, we have you covered! Delegate and Item are automatically disposed after a period of time without any use.
