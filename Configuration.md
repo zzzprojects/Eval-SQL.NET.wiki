@@ -1,8 +1,5 @@
 ## Configuration
-The default context is used to evaluate code or expression
-
-Under some circumstances, you may want to change the EvalContext default behavior.
-
+Optional stored procedure for License and Configuration
 
 ```sql
 CREATE PROCEDURE SQLNET_GlobalConfiguration
@@ -28,7 +25,7 @@ return true;
 END
 ```
 
->Learn more about EvalContext customization on Eval Expression.NET Wiki:
+## Register & Unregister
 - [EvalContext - Register & Unregister](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Register-&-Unregister)
 - [EvalContext - Options](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Options)
 
