@@ -55,15 +55,29 @@ You need to execute a dynamic arithmetic operation specified by a trusted user o
 Eval SQL.NET supports C# operators including operators precedence and parenthesis.
 
 ```sql
-CREATE PROCEDURE [dbo].[select_scalar]
-AS
-BEGIN
-   DECLARE @result INT
-   SET @result = SQLNET::New('X+Y*Z').Val('X', 1).Val('Y', 2).Val('Z', 3).EvalInt()
+DECLARE @items TABLE
+    (
+      Quantity INT ,
+      Price MONEY
+    )
 
-   -- SELECT 7
-   SELECT @result
-END
+INSERT  INTO @items
+VALUES  ( 2, 10 ),
+        ( 9, 6 ),
+        ( 15, 2 ),
+        ( 6, 0 ),
+        ( 84, 5 )
+
+DECLARE @customColumn SQLNET = SQLNET::New('(quantity * price).ToString("$#.00")')
+DECLARE @customFilter SQLNET = SQLNET::New('quantity > 3 && price > 0')
+
+-- SELECT 9, 6.00, $54.00
+-- SELECT 15, 2.00, $30.00
+-- SELECT 84, 5.00, $420.00
+SELECT  * ,
+        @customColumn.Val('quantity', Quantity).Val('price', Price).EvalString()
+FROM    @items
+WHERE   @customFilter.Val('quantity', Quantity).Val('price', Price).EvalBit() = 1
 ```
 ### SQL Eval - Dynamic Expression
 ##### Problem
