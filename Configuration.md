@@ -27,11 +27,23 @@ END
 
 ## Configuration Register & Unregister
 Register or unregister information used by the EvalContext under which the code or expression is compiled.
+- RegisterAlias(string alias, string name)
+- RegisterAssembly(param Assembly[])
+- RegisterDomainAssemblies()
+- RegisterExtensionMethod(param Type[])
+- RegisterExtensionMethod(param MethodInfo[])
+- RegisterGlobalConstant(string key, object value)
+- RegisterGlobalVariable(string key, object value)
+- RegisterStaticMember(param Type[])
+- RegisterStaticMember(param MemberInfo[])
+- RegisterType(param Type[])
 
 [EvalContext - Register & Unregister](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Register-&-Unregister)
 
 ## Configuration Options
 Change option used by the EvalContext under which the code or expression is compiled.
+- BindingFlags
+- UseCaretForExponent
 
 [EvalContext - Options](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Options)
 
