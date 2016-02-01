@@ -18,12 +18,6 @@ User-Defined Function (UDF) encapsulates code to make it easier to reuse. Howeve
 
 **Eval SQL.NET** enhances function capabilities and lets you use C# language directly in T-SQL functions to overcome their limitations and restrictions.
 
-```sql
-...code...
-...code...
-...code...
-```
-
 ## Features
 - <a href="#sql-function--better-readability">SQL Function - Better readability</a>
 - <a href="#sql-function--error-handling">SQL Function - Error handling</a>
