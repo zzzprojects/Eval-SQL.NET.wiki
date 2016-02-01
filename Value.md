@@ -7,9 +7,16 @@ Add or update a value associated with the specified key.
 - ValueXml(string key, SqlXml value)
 
 ```sql
+-- SELECT 3
 SELECT SQLNET::New('x+1').Val('x', 2).Eval()
+
+-- SELECT 3
 SELECT SQLNET::New('x+1').Value('x', 2).Eval()
+
+-- SELECT 1
 SELECT SQLNET::New('x.Length').ValueBinary('x', 0x11).Eval()
+
+-- SELECT 'ZZZ Projects'
 SELECT SQLNET::New('"ZZZ " + x').ValueString('x', 'Projects').Eval()
 ```
 
