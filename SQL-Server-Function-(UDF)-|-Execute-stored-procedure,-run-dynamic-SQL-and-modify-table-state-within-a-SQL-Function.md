@@ -83,14 +83,10 @@ CREATE TABLE ZZZ_Example_Configuration
       Name VARCHAR(255) ,
       Value VARCHAR(255)
     )
-
 GO
-
 INSERT  INTO ZZZ_Example_Configuration
 VALUES  ( 'zzz', 'CustomValue' )
-
 GO
-
 CREATE PROCEDURE [dbo].[Select_Configuration] @name VARCHAR(255)
 AS
     BEGIN
@@ -99,7 +95,6 @@ AS
         FROM    ZZZ_Example_Configuration
         WHERE   Name = @name
     END
-
 GO
 
 CREATE FUNCTION [dbo].[fn_Select_Configuration] ( )
