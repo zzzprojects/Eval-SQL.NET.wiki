@@ -14,7 +14,7 @@ SELECT SQLNET::New('"ZZZ " + x').ValueString('x', 'Projects').Eval()
 ```
 
 ## Nullable Value
-To use nullable value, declare the type in the key
+To use nullable value, specify the type in the key
 
 ```sql
 DECLARE @x1 INT = NULL;
