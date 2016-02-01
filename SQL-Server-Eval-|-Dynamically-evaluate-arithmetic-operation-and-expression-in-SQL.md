@@ -1,0 +1,113 @@
+## Contents
+- <a href="#introduction">Introduction</a>
+- <a href="#features">Features</a>
+   - <a href="#sql-eval---arithmetic-operation">SQL Eval - Arithmetic Operation</a>
+   - <a href="#sql-eval---dynamic-expression">SQL Eval - Dynamic Expression</a>
+   - <a href="#sql-eval---framework-class-library">SQL Eval - Framework class Library</a>
+- <a href="#conclusion">Conclusion</a>
+
+## Introduction
+Evaluating arithmetic statements in SQL Server is a common subject. There are several reasons why an “Eval” function like JavaScript could be useful in SQL such as evaluating trusted user custom report formula.
+
+There exists multiple partial solutions like using “EXEC(Transact-SQL)” that are limited, cannot be used inside SELECT statement and lead to SQL Injection or use of homemade functions which, most of time, fail at supporting simple operator priority and parenthesis.
+
+**SQL Eval.NET** is a complete solution which, not only lets you evaluate dynamic arithmetic expression, but lets you use the full C# language directly in T-SQL stored procedures, functions and triggers.
+
+```csharp
+CREATE PROCEDURE [dbo].[select_formula]
+AS
+BEGIN
+   -- SELECT scalar formula
+   SELECT SQLNET::New('X > Y ? X+Y*Z : …').Val('X', 1).Val('Y', 2).Val('Z', 3).Eval()
+
+   -- SELECT table formula
+   SELECT SQLNET::New(ColumnFormula)
+                 .Val('X', ColumnValueX)
+                 .Val('Y', ColumnValueY)
+                 .Val('Z', ColumnValueZ)
+                 .Eval()
+   FROM TableFormula
+END
+```
+
+## Features
+- <a href="#sql-eval---arithmetic-operation">SQL Eval - Arithmetic Operation</a>
+- <a href="#sql-eval---dynamic-expression">SQL Eval - Dynamic Expression</a>
+- <a href="#sql-eval---framework-class-library">SQL Eval - Framework class Library</a>
+
+### SQL Eval - Arithmetic Operation
+##### Problem
+You need to execute a dynamic arithmetic operation specified by a trusted user or to make a rule validation:
+- Custom report calculation field
+- Custom report query filter
+- Custom rule validation
+
+##### Solution
+Eval SQL.NET supports C# operators including operators precedence and parenthesis.
+
+```csharp
+CREATE PROCEDURE [dbo].[select_scalar]
+AS
+BEGIN
+   DECLARE @result INT
+   SET @result = SQLNET::New('X+Y*Z').Val('X', 1).Val('Y', 2).Val('Z', 3).EvalInt()
+
+   -- SELECT 7
+   SELECT @result
+END
+```
+### SQL Eval - Dynamic Expression
+##### Problem
+You need to execute a SQL expression dynamically which requires more than only arithmetic operator:
+- if/else
+- switch/case
+- try/catch
+
+##### Solution
+Eval SQL.NET supports C# keywords and features including generic type, lambda expression and LINQ.
+
+```csharp
+CREATE PROCEDURE [dbo].[select_scalar]
+AS
+BEGIN
+   DECLARE @result INT
+   SET @result = SQLNET::New('
+      var list = new List<int>() { X, Y, Z };
+      return list.Where(x => x > 1).Sum();
+   ').Val('X', 1).Val('Y', 2).Val('Z', 3).EvalInt()
+
+   -- SELECT 5
+   SELECT @result
+END
+```
+
+### SQL Eval - Framework class Library
+##### Problem
+You need to execute a code and you know this can be easily done with C# object:
+- Regex
+- DirectoryInfo / FileInfo
+- String.Format
+
+##### Solution
+Eval SQL.NET supports all [.NET framework class libraries](https://msdn.microsoft.com/en-us/library/gg145045.aspx) (FCL) that are supported by [SQL CLR Framework Libraries](https://msdn.microsoft.com/en-us/library/ms403279.aspx).
+
+```csharp
+CREATE PROCEDURE [dbo].[select_scalar]
+AS
+BEGIN
+   DECLARE @result INT
+   SET @result = SQLNET::New('Math.Max(X, Y)').Val('X', 1).Val('Y', 2).EvalInt()
+
+   -- SELECT 2
+   SELECT @result
+END
+```
+
+## Conclusion
+Eval SQL.NET can really be seen in SQL Server as the function “eval()” JavaScript equivalent. Unlike common solutions limited to very simple SQL math expressions, Eval SQL.NET features go way beyond:
+- Access to C# operators
+- Access to C# keywords
+- Access to C# objects
+
+<a href="https://twitter.com/home?status=Check%20out%20the%20article%20EF%2B%20Query%20Cache!%0Ahttps%3A%2F%2Fgithub.com%2Fzzzprojects%2FEntityFramework-Plus%2Fwiki%2FEF-Query-Cache-%257C-Entity-Framework-Second-Level-Caching%0A%23entityframework%20%23ef5%20%23ef6%20%23ef7" target="_blank"><img height="32" src="http://zzzprojects.com/images/share_twitter.png" alt="Twitter Share"></a>
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgithub.com%2Fzzzprojects%2FEntityFramework-Plus%2Fwiki%2FEF-Query-Cache-%257C-Entity-Framework-Second-Level-Caching" target="_blank"><img height="32" src="http://zzzprojects.com/images/share_facebook.png" alt="Facebook Share"></a>
