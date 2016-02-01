@@ -22,7 +22,10 @@ DECLARE @x2 INT = 2;
 
 DECLARE @sqlnet SQLNET = SQLNET::New('x.HasValue ? x.Value + 1 : 0');
 
+-- SELECT 0
 SELECT @sqlnet.Val('int? x', @x1).EvalInt()
+
+-- SELECT 3
 SELECT @sqlnet.Val('int? x', @x2).EvalInt()
 ```
 
