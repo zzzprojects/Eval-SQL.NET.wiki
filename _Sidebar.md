@@ -27,7 +27,7 @@
 [syntax_supported]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Syntax-Supported
 [options_instance]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Instance
 [sqlnet_configuration]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/SQLNET_Configuration
-[evalmanager]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/EvalManager
+[configuration]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Configuration
 
 [sql_server_eval]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/SQL-Server-Eval-%7C-Dynamically-evaluate-arithmetic-operation-and-expression-in-SQL
 [sql_server_function]:https://github.com/zzzprojects/Eval-SQL.NET/wiki/SQL-Server-Function-(UDF)-%7C-Execute-stored-procedure,-run-dynamic-SQL-and-modify-table-state-within-a-SQL-Function
