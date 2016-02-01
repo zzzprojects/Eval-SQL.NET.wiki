@@ -14,20 +14,29 @@ There exists multiple partial solutions like using “EXEC(Transact-SQL)” that
 **SQL Eval.NET** is a complete solution which, not only lets you evaluate dynamic arithmetic expression, but lets you use the full C# language directly in T-SQL stored procedures, functions and triggers.
 
 ```sql
-CREATE PROCEDURE [dbo].[select_formula]
+ALTER PROCEDURE [dbo].[Select_Arithmetic]
+    @formula VARCHAR(50),
+    @x INT ,
+    @y INT ,
+    @z INT
 AS
-BEGIN
-   -- SELECT scalar formula
-   SELECT SQLNET::New('X > Y ? X+Y*Z : …').Val('X', 1).Val('Y', 2).Val('Z', 3).Eval()
+    BEGIN
+        DECLARE @result INT
+        SET @result = SQLNET::New(@formula)
+								.Val('x', @x)
+								.Val('y', @y)
+								.Val('z', @z)
+								.EvalInt()
+        SELECT  @result
+    END
 
-   -- SELECT table formula
-   SELECT SQLNET::New(ColumnFormula)
-                 .Val('X', ColumnValueX)
-                 .Val('Y', ColumnValueY)
-                 .Val('Z', ColumnValueZ)
-                 .Eval()
-   FROM TableFormula
-END
+GO
+
+-- SELECT 7
+EXEC Select_Arithmetic 'x+y*z', 1, 2, 3
+
+-- SELECT 9
+EXEC Select_Arithmetic '(x+y)*z', 1, 2, 3
 ```
 
 ## Features
