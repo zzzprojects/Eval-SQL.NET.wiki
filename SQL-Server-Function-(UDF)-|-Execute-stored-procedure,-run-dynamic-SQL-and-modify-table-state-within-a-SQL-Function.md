@@ -82,9 +82,6 @@ CREATE FUNCTION [dbo].[fn_Select_Configuration] ( )
 RETURNS VARCHAR(255)
 AS
     BEGIN
-	-- ... code ...
-
--- SELECT 'CustomValue'
         RETURN
           SQLNET::New('
 defaultCommand.CommandText = "Select_Configuration"; 
