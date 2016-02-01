@@ -24,6 +24,7 @@ END
 - [EvalContext - Options](https://github.com/zzzprojects/Eval-Expression.NET/wiki/EvalContext-Options)
 
 ## ExpireCacheDelay
+Sets a span of time within the next time the ExpireCache method is invoked to evict inactive cache item.
 
 ## SlidingExpirationDelegate
 Sets a span of time within which a delegate must be accessed before it evicted from the cache
