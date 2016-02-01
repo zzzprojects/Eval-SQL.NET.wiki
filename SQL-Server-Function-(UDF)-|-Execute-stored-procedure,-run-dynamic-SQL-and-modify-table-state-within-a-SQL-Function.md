@@ -218,9 +218,10 @@ SELECT  dbo.fn_Exec_Count('SELECT 1 UNION SELECT 2')
 > Using this feature is highly **NOT RECOMMANDED**.
 
 ## Conclusion
-**Eval SQL.NET** improves T-SQL user defined functions by removing some of their limitations and restrictions. The code is often easier to develop and maintain with C# syntax over complex SQL. 
+**Eval SQL.NET** improve the readability and make the code easier to develop and maintain with C# syntax over complex SQL code.
 
-However, even with Eval SQL.NET, UDF still has disadvantages. The performance can be unacceptable within large queries over inline SQL. Make sure you use the right tool for the right job.
+Even if you are now allowed to make some table modification, we don’t recommend using this feature and use a stored procedure instead. Make sure you use the right tool for the right job.
+
 
 <a href="https://twitter.com/home?status=Check%20out%20the%20article%20SQL%20Server%20Function%20(UDF)!%0Ahttps%3A%2F%2Fgithub.com%2Fzzzprojects%2FEval-SQL.NET%2Fwiki%2FSQL-Server-Function-(UDF)-%257C-Execute-stored-procedure%2C-run-dynamic-SQL-and-modify-table-state-within-a-SQL-Function%0A%23sqlserver" target="_blank"><img height="32" src="http://zzzprojects.com/images/share_twitter.png" alt="Twitter Share"></a>
 <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgithub.com%2Fzzzprojects%2FEval-SQL.NET%2Fwiki%2FSQL-Server-Function-(UDF)-%257C-Execute-stored-procedure%2C-run-dynamic-SQL-and-modify-table-state-within-a-SQL-Function" target="_blank"><img height="32" src="http://zzzprojects.com/images/share_facebook.png" alt="Facebook Share"></a>
