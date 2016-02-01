@@ -82,8 +82,7 @@ CREATE FUNCTION [dbo].[fn_CallProcedure] ( )
 RETURNS SQL_VARIANT
 AS
     BEGIN
-        RETURN
-          SQLNET::New('
+        RETURN SQLNET::New('
 defaultCommand.CommandText = "[PROCEDURE_NAME]"; 
 defaultCommand.CommandType = CommandType.StoredProcedure;
 defaultCommand.Parameters.AddWithValue("name", name);
@@ -151,8 +150,7 @@ CREATE FUNCTION [dbo].[fn_modify_table_state] ( @sql VARCHAR(8000) )
 RETURNS INT
 AS
     BEGIN
-        RETURN
-          SQLNET::New('
+        RETURN SQLNET::New('
 var s = "Data Source=XPS8700;Initial Catalog=SqlServerEval;Integrated Security=True";
 using(var connection = new SqlConnection(s))
 {
@@ -189,8 +187,7 @@ ALTER FUNCTION [dbo].[fn_Exec_Count] ( @sql VARCHAR(8000) )
 RETURNS INT
 AS
     BEGIN
-        RETURN
-          SQLNET::New('
+        RETURN SQLNET::New('
 var dt = new DataTable();
 var s = "Data Source=XPS8700;Initial Catalog=SqlServer_Eval;Integrated Security=True";
 using(var connection = new SqlConnection(s))
