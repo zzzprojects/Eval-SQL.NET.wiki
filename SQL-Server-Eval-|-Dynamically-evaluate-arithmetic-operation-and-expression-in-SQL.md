@@ -14,7 +14,7 @@ There exists multiple partial solutions like using “EXEC(Transact-SQL)” that
 **SQL Eval.NET** is a complete solution which, not only lets you evaluate dynamic arithmetic expression, but lets you use the full C# language directly in T-SQL stored procedures, functions and triggers.
 
 ```sql
-ALTER PROCEDURE [dbo].[Select_Formula]
+CREATE PROCEDURE [dbo].[Select_Formula]
     @formula VARCHAR(50),
     @x INT ,
     @y INT ,
