@@ -125,11 +125,7 @@ You need to insert, update or delete data within a function but you receive the 
 ##### Solution
 Eval SQL.NET makes it possible to modify table state (insert, update and delete) within a T-SQL function.
 
-```sql
-...code...
-...code...
-...code...
-```
+> Using this feature is highly **NOT RECOMMANDED**.
 
 ### SQL Function – Run dynamic SQL
 
