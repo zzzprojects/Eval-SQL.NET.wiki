@@ -14,6 +14,7 @@ BEGIN
 
 	SELECT SQLNET::New('
 EvalManager.DefaultContext.RegisterAlias("MyMath", "Math");
+Evalmanager.ExpireCacheDelay = TimeSpan.FromMinutes(5);
 EvalManager.SlidingExpirationDelegate = TimeSpan.FromHours(3);
 EvalManager.SlidingExpirationItem = TimeSpan.FromMinutes(1);
 return true;
