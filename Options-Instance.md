@@ -37,22 +37,14 @@ FROM TableFormula
 Gets or sets if the code or expression should be evaluated in an impersonate context.
 
 ```sql
-CREATE PROCEDURE [dbo].[select_directiry_files] @PATH VARCHAR(255)
-AS
-BEGIN
-    DECLARE @sqlnet SQLNET = SQLNET::New('
-    var dir = new DirectoryInfo(PATH);
-    return dir.GetFiles("*.*").Select(x => x.FullName).OrderBy(x => x).ToList();')
-    .Val('PATH', @PATH)
-	.Impersonate()
+-- REQUIRE EXTERNAL_ACCESS permission
+DECLARE @sqlnet SQLNET = SQLNET::New('
+string path = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
-	/* OUTPUT to client */
-	EXEC SQLNET_EvalResultSet @sqlnet
+var dir = new DirectoryInfo(path);
+return dir.GetFiles("*.*").Select(x => x.FullName).OrderBy(x => x).ToList();')
+    .Impersonate()
 
-	/* OUTPUT in a table variable */
-	DECLARE @files TABLE ( path VARCHAR(255) )
-	INSERT  INTO @files
-			EXEC SQLNET_EvalResultSet @sqlnet
-END
+EXEC dbo.SQLNET_EvalResultSet @sqlnet
 ```
 > Impersonate the current execution context under which the routine is executing.
