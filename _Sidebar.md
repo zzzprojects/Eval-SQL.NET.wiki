@@ -11,7 +11,6 @@
 **Advanced**
 
 - [Configuration][configuration]
-- [SQLNET_Configuration][sqlnet_configuration]
 
 **Articles**
 - [SQL Server Eval][sql_server_eval]
