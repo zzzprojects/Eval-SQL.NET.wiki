@@ -1,4 +1,4 @@
-**Optional stored procedure for License and Global configuration**
+**Optional stored procedure for License and EvalManager configuration**
 
 ```sql
 CREATE PROCEDURE SQLNET_GlobalConfiguration
