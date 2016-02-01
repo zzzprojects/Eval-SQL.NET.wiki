@@ -126,6 +126,7 @@ catch (Exception ex)
 ').Val('x', @x).Val('y', @y).EvalInt()
 
     END
+
 GO
 	
 -- SELECT 4
