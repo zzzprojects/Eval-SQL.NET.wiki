@@ -18,23 +18,16 @@ Some DBA don’t recommend and even ban all use of the procedure xp_cmdshell fro
 
 It's safe and easy to use.
 ```sql
-CREATE PROCEDURE [dbo].[select_read_directory_files]
-    @DirectoryPath VARCHAR(255)
-AS
-BEGIN
-    DECLARE @sqlnet SQLNET = SQLNET::New('
-    var dir = new DirectoryInfo(PATH);
-    return dir.GetFiles("*.*")
-              .Select(x => new { 
-                                  FilePath = x.FullName, 
-                                  FileContent =  File.ReadAllText(x.FullName)
-                                })
-              .OrderBy(x => x.FullName)
-              .ToList();').Impersonate().Val('PATH', @DirectoryPath)
+-- REQUIRE EXTERNAL_ACCESS permission
+DECLARE @sqlnet SQLNET = SQLNET::New('
+string path = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
-    -- SELECT [FilePath], [FileContent] FROM [@DirectoryPath] ORDER BY FullName
-    EXEC SQLNET_EvalResultSet @sqlnet
-END
+var dir = new DirectoryInfo(path);
+return dir.GetFiles("*.*").Select(x => x.FullName).OrderBy(x => x).ToList();')
+    .Impersonate()
+
+-- SELECT * FROM DesktopFiles ORDER BY File.Fullname
+EXEC dbo.SQLNET_EvalResultSet @sqlnet
 ```
 
 ## Features
@@ -55,13 +48,13 @@ You need to perform file operations but SQL xp_cmdshell limits you.
 Eval SQL.NET lets you use C# language and makes file operations very easy to perform.
 
 ```sql
+-- REQUIRE EXTERNAL_ACCESS permission
 DECLARE @FileInfo TABLE
     (
       FilePath VARCHAR(255) ,
       FileContent VARCHAR(MAX)
     )
 
--- REQUIRE EXTERNAL_ACCESS permission
 DECLARE @sqlnet SQLNET = SQLNET::New('
 string path = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
@@ -87,6 +80,7 @@ You need to develop a file operation but you're afraid your code will be very ha
 Eval SQL.NET improves the maintainability by letting you use well known and well documented C# objects such as DirectoryInfo and FileInfo.
 
 ```sql
+-- REQUIRE EXTERNAL_ACCESS permission
 -- BACKUP all ".txt" files created before 3 days ago
 -- RETURN the number of files affected
 
