@@ -30,3 +30,5 @@
 [sql_server_function]:https://github.com/zzzprojects/Eval-SQL.NET/wiki/SQL-Server-Function-(UDF)-%7C-Execute-stored-procedure,-run-dynamic-SQL-and-modify-table-state-within-a-SQL-Function
 [sql_server_file_operation]:https://github.com/zzzprojects/Eval-SQL.NET/wiki/SQL-Server-File-Operation-%7C-xp_cmdshell-alternative-to-read-and-write-files-in-SQL
 [sql_server_regex]:https://github.com/zzzprojects/Eval-SQL.NET/wiki/SQL-Server-Regex-%7C-Use-regular-expression-to-search,-replace-and-split-text-in-SQL
+
+[pro_license]:https://github.com/zzzprojects/Eval-SQL.NET/wiki/PRO-License
