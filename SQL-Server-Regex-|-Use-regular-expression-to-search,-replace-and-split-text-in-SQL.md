@@ -47,9 +47,17 @@ You need to perform a rule validation or search with a condition to find valid/i
 SQL [Regex IsMatch](https://msdn.microsoft.com/en-US/library/system.text.regularexpressions.regex.ismatch.aspx)  indicates whether the regular expression finds a match in the string or not.
 
 ```sql
--- code 1
--- code 2
--- code 3
+DECLARE @customer TABLE ( Email VARCHAR(255) )
+
+INSERT  INTO @customer
+VALUES  ( 'info@zzzprojects.com' ),
+        ( 'invalid.com' ),
+        ( 'sales@zzzprojects.com' )
+
+DECLARE @valid_email SQLNET = SQLNET::New('Regex.IsMatch(email, @"^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$")')
+
+-- SELECT 'invalid.com'
+SELECT * FROM @customer WHERE @valid_email.Val('email', Email).EvalBit() = 0
 ```
 
 ### SQL Regex - Match
