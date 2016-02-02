@@ -101,9 +101,37 @@ You need to extract all occurrences from a string such as blog post:
 ##### Solution
 SQL [Regex Matches](https://msdn.microsoft.com/en-us/library/system.text.regularexpressions.regex.matches.aspx) searches in the string for all occurrences of the regular expression and returns all the matches.
 ```sql
--- code 1
--- code 2
--- code 3
+DECLARE @post VARCHAR(800) = 'zzz ... zzz... http://zzzprojects.com ... zzzz
+. zzz... https://github.com/zzzprojects/Eval-SQL.NET ... zzzz
+. zzz... zzz... https://github.com/zzzprojects/Eval-Expression.NET ... zzzz
+. zzz.... zzz.... zzz... https://github.com/zzzprojects/EntityFramework-Plus ... zzzz
+'
+
+DECLARE @websites TABLE ( Website VARCHAR(250) )
+
+DECLARE @sqlnet_matchs SQLNET = SQLNET::New('
+var matches = Regex.Matches(post, 
+"(https?:\/\/(?:www\.|(?!www))[^\s\.]+\.[^\s]{2,}|www\.[^\s]+\.[^\s]{2,})");
+
+var list = new List<string>();
+foreach(Match match in matches)
+{
+	list.Add(match.Value);
+}
+
+return list;
+').Val('post', @post)
+
+
+INSERT  INTO @websites
+        SELECT  CAST(Value_1 AS VARCHAR(250))
+        FROM    dbo.SQLNET_EvalTVF_1(@sqlnet_matchs)
+
+-- SELECT 'http://zzzprojects.com'
+-- SELECT 'https://github.com/zzzprojects/Eval-SQL.NET'
+-- SELECT 'https://github.com/zzzprojects/Eval-Expression.NET'
+-- SELECT 'https://github.com/zzzprojects/EntityFramework-Plus'
+SELECT * FROM @websites
 ```
 
 ### SQL Regex - Replace
