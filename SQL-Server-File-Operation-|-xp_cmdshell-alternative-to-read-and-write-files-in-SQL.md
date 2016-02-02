@@ -122,12 +122,6 @@ You need to perform file operations but the code soon becomes hard to understand
 ##### Solution
 Eval SQL.NET improves the readability by letting you use well known C# objects that wrap logic such as DirectoryInfo and FileInfo.
 
-```sql
-...code...
-...code...
-...code...
-```
-
 ### SQL File Operation – Better security
 
 ##### Problem
@@ -135,12 +129,6 @@ You need to perform file operations but you don’t want to enable xp_cmdshell i
 
 ##### Solution
 Eval SQL.NET  lets you perform file operations and change the security context to impersonate the credential of the one who runs the T-SQL statements.
-
-```sql
-...code...
-...code...
-...code...
-```
 
 ##Conclusion
 
