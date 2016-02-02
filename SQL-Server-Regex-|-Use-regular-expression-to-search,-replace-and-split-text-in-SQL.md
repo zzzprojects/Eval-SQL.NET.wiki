@@ -54,7 +54,8 @@ VALUES  ( 'info@zzzprojects.com' ),
         ( 'invalid.com' ),
         ( 'sales@zzzprojects.com' )
 
-DECLARE @valid_email SQLNET = SQLNET::New('Regex.IsMatch(email, @"^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$")')
+DECLARE @valid_email SQLNET = SQLNET::New('Regex.IsMatch(email, 
+@"^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$")')
 
 -- SELECT 'invalid.com'
 SELECT * FROM @customer WHERE @valid_email.Val('email', Email).EvalBit() = 0
@@ -70,9 +71,21 @@ You need to extract the first occurrence from a string such as user profile desc
 ##### Solution
 SQL [Regex Match](https://msdn.microsoft.com/en-US/library/system.text.regularexpressions.regex.match.aspx) searches in a string for the first occurrence of the regular expression and returns the match.
 ```sql
--- code 1
--- code 2
--- code 3
+DECLARE @shortDescription VARCHAR(800) = 'zzz ... zzz... http://zzzprojects.com ... zzzz'
+DECLARE @website VARCHAR(255) = NULL;
+
+IF ( @website IS NULL )
+    BEGIN
+	-- IF user has not specified a website, try get it from the short description
+        SET @website = SQLNET::New('
+Regex.Match(shortDescription, 
+@"(https?:\/\/(?:www\.|(?!www))[^\s\.]+\.[^\s]{2,}|www\.[^\s]+\.[^\s]{2,})").Value')
+	                          .Val('shortDescription', @shortDescription)
+						      .EvalString();
+    END
+
+-- return 'http://zzzprojects.com'
+SELECT @website
 ```
 
 ### SQL Regex - Matches
