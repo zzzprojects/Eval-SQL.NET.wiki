@@ -145,9 +145,18 @@ You need to convert, remove or substitute a text with a specific format:
 SQL [Regex Replace](https://msdn.microsoft.com/en-us/library/system.text.regularexpressions.regex.replace.aspx) searches for strings that match a regular expression pattern and replaces a value with a replacement string.
 
 ```sql
--- code 1
--- code 2
--- code 3
+DECLARE @post VARCHAR(800) = 'website: http://zzzprojects.com'
+
+SET @post = SQLNET::New('
+string input = post;
+string pattern = @"(https?:\/\/(?:www\.|(?!www))[^\s\.]+\.[^\s]{2,}|www\.[^\s]+\.[^\s]{2,})";
+string replacement = "<a href=\"$1\">$1</a>";
+
+return Regex.Replace(input, pattern, replacement);
+').Val('post', @post).EvalString()
+
+-- SELECT 'website: <a href="http://zzzprojects.com">http://zzzprojects.com</a>'
+SELECT @post
 ```
 
 ### SQL Regex - Split
