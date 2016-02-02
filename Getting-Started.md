@@ -2,49 +2,49 @@
 
 **Extend SQL with the full C# Syntax and get the best of both languages:**
 
-- Access to .NET objects
-	- Math
-	- Regex
-	- String.Format
+- Access to .NET features and objects
+ - LINQ
+ - Math
+ - Regex
+ - String Interpolation
+ - Web Service
 - Evaluate expression at runtime
-	- Use column value as code
-	- Use column value as parameter
-- Perform IO Operation
-	- Replace xp_cmdshell with C# Syntax
-	- DirectoryInfo
-	- FileInfo
-	- Impersonate
-- Function Improvment
-	- Modify Table State
-	- Try/Catch Error Handling
+ - Use column value as formula
+ - Use column value as parameter
+- Perform File Operation
+ - Replace xp_cmdshell with C# Syntax
+ - Use DirectoryInfo, FileInfo
+ - Impersonate context
+- T-SQL Function Enhancement
+ - Error Handling (Try/Catch)
+ - Call stored procedure
+ - Modify Table State
+ - Run dynamic SQL
+ 
     
 ```sql
-CREATE PROCEDURE [dbo].[select_pricing]
-AS
-BEGIN
-    -- SELECT [FormattedTotalPrice] FROM TableItems
-    SELECT  SQLNET::New('(X*Y).ToString("$#.00")')
-        .Val('X', UnitPrice)
-        .Val('Y', Quantity)
-        .Eval()
-    FROM TableItems
-END
+DECLARE @tableFormula TABLE
+    (
+      Formula VARCHAR(255) ,
+      X INT ,
+      Y INT ,
+      Z INT
+    )
+
+INSERT  INTO @tableFormula
+VALUES  ( 'x+y*z', 1, 2, 3 ),
+        ( '(x+y)*z', 1, 2, 3 )
+
+-- SELECT 7
+-- SELECT 9
+SELECT  SQLNET::New(Formula).Val('x', X).Val('y', Y).Val('z', Z).EvalInt()
+FROM    @tableFormula
 ```
 
 ## Download
-**[SQLNET.zip](https://github.com/zzzprojects/Eval-SQL.NET/releases) <sub>(~525 KB)</sub>** 
+**[SQLNET.zip](https://github.com/zzzprojects/Eval-SQL.NET/releases)**
 
-*FREE Version limited to 50 characters
-
-## Requirement
-- SQL 2012+
-- Framework .NET 4.0+ installed
-- SQL CLR Enabled
-
-[getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Home
-[eval]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Eval
-[value]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Value
-[options_instance]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Instance
-[options_global]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Global
-[pro_license]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/PRO-License
-[website]: http://eval-sql.net/
+_Minimum Requirements_
+- SQL CLR Permission Level: **SAFE**
+- SQL 2012
+- .NET Framework 4.0
