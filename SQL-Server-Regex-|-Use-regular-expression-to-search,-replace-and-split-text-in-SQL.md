@@ -78,8 +78,11 @@ IF ( @website IS NULL )
     BEGIN
 	-- IF user has not specified a website, try get it from the short description
         SET @website = SQLNET::New('
-Regex.Match(shortDescription, 
-@"(https?:\/\/(?:www\.|(?!www))[^\s\.]+\.[^\s]{2,}|www\.[^\s]+\.[^\s]{2,})").Value')
+string value = Regex.Match(shortDescription, 
+"(https?:\/\/(?:www\.|(?!www))[^\s\.]+\.[^\s]{2,}|www\.[^\s]+\.[^\s]{2,})").Value;
+
+return value != "" ? value : null;
+')
 	                          .Val('shortDescription', @shortDescription)
 						      .EvalString();
     END
