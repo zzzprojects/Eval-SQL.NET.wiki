@@ -23,7 +23,7 @@
 [getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Getting-Started
 [eval]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Eval
 [value]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Value
-[options]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options-Instance
+[options]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Options
 [configuration]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Configuration
 
 [sql_server_eval]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/SQL-Server-Eval-%7C-Dynamically-evaluate-arithmetic-operation-and-expression-in-SQL
