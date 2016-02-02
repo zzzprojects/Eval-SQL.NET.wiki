@@ -66,9 +66,8 @@ DECLARE @sqlnet SQLNET = SQLNET::New('
 string path = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
 
 var dir = new DirectoryInfo(path);
-return dir.GetFiles("*.*").Select(x =>
-                              new Tuple<string, string>(x.FullName,
-                                                        File.ReadAllText(x.FullName)))
+return dir.GetFiles("*.*").Select(x => new Tuple<string, string>(x.FullName,
+                                                                 File.ReadAllText(x.FullName)))
                           .OrderBy(x => x).ToList();').Impersonate()
 
 -- SELECT Path, FileText FROM DesktopFiles ORDER BY File.Fullname
