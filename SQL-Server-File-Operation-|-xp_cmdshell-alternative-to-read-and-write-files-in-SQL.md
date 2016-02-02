@@ -55,9 +55,27 @@ You need to perform file operations but SQL xp_cmdshell limits you.
 Eval SQL.NET lets you use C# language and makes file operations very easy to perform.
 
 ```sql
-...code...
-...code...
-...code...
+DECLARE @FileInfo TABLE
+    (
+      FilePath VARCHAR(255) ,
+      FileContent VARCHAR(MAX)
+    )
+
+-- REQUIRE EXTERNAL_ACCESS permission
+DECLARE @sqlnet SQLNET = SQLNET::New('
+string path = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+
+var dir = new DirectoryInfo(path);
+return dir.GetFiles("*.*").Select(x =>
+                              new Tuple<string, string>(x.FullName, File.ReadAllText(x.FullName)))
+                          .OrderBy(x => x).ToList();').Impersonate()
+
+-- SELECT Path, FileText FROM DesktopFiles ORDER BY File.Fullname
+INSERT  INTO @FileInfo
+        EXEC dbo.SQLNET_EvalResultSet @sqlnet
+
+SELECT  *
+FROM    @FileInfo
 ```
 
 ### SQL File Operation – Better maintainability
