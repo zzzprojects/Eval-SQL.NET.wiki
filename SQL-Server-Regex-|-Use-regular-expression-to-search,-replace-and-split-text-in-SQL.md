@@ -15,17 +15,18 @@ Finding or replacing text in SQL is a very frequent scenario. “LIKE” and “
 
 
 ```sql
-CREATE PROCEDURE [dbo].[select_where_regex_filter]
-    @RegexFilter VARCHAR(255)
-AS
-BEGIN
-    DECLARE @sqlnet_filter SQLNET =   
-        SQLNET::New('return Regex.IsMatch(PATH, FILTER)').Val('FILTER', @RegexFilter)
+DECLARE @customer TABLE ( Email VARCHAR(255) )
 
-    SELECT  *
-    FROM    TableFile
-    WHERE   @sqlnet_filter.Val('PATH', ColumnPath).Eval() = 1
-END
+INSERT  INTO @customer
+VALUES  ( 'info@zzzprojects.com' ),
+        ( 'invalid.com' ),
+        ( 'sales@zzzprojects.com' )
+
+DECLARE @valid_email SQLNET = SQLNET::New('Regex.IsMatch(email, 
+@"^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$")')
+
+-- SELECT 'invalid.com'
+SELECT * FROM @customer WHERE @valid_email.Val('email', Email).EvalBit() = 0
 ```
 
 ## Features
