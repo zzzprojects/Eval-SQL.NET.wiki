@@ -88,9 +88,30 @@ You need to develop a file operation but you're afraid your code will be very ha
 Eval SQL.NET improves the maintainability by letting you use well known and well documented C# objects such as DirectoryInfo and FileInfo.
 
 ```sql
-...code...
-...code...
-...code...
+-- BACKUP all ".txt" files created before 3 days ago
+-- RETURN the number of files affected
+
+SELECT SQLNET::New('
+string path = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+string backupPath = Path.Combine(path, "Backup_" + DateTime.Now.ToString("yyyyMMdd"));
+
+DirectoryInfo desktopDirectory = new DirectoryInfo(path);
+DirectoryInfo backupDirectory = new DirectoryInfo(backupPath);
+
+// ENSURE the directory exists
+backupDirectory.Create();
+
+// GET file to backup
+var backupFiles = desktopDirectory.GetFiles("*.txt")
+                                  .Where(x => x.CreationTime < DateTime.Now.AddDays(-3))
+								  .ToList();
+
+// COPY files to backup directory
+backupFiles.ForEach(x => x.CopyTo(x.FullName.Replace(path, backupPath)));
+
+// RETURN the number of affected files
+return backupFiles.Count;
+').Impersonate().EvalInt()
 ```
 
 ### SQL File Operation – Better readability
