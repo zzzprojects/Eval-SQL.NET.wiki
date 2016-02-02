@@ -161,9 +161,27 @@ You need to split a string but the traditional “fn_split” method is limited 
 SQL [Regex Split](https://msdn.microsoft.com/en-US/library/system.text.regularexpressions.regex.split.aspx) lets you split a string into an array of substrings using a regular expression.
 
 ```sql
--- code 1
--- code 2
--- code 3
+CREATE FUNCTION [dbo].[fn_Split]
+    (
+      @input VARCHAR(MAX) ,
+      @pattern VARCHAR(8000) = ','
+    )
+RETURNS @split TABLE ( item VARCHAR(8000) )
+    BEGIN
+        DECLARE @regex_split SQLNET = SQLNET::New('Regex.Split(input, pattern)')
+                                             .ValueString('input', @input)
+                                             .Val('pattern', @pattern)
+
+        INSERT  INTO @split
+                SELECT  CAST(Value_1 AS VARCHAR(8000))
+                FROM    [dbo].[SQLNET_EvalTVF_1](@regex_split)
+        RETURN
+    END
+
+GO
+
+-- SPLIT with multiple delimiters (',' and ';')
+SELECT * FROM dbo.fn_Split('1, 2, 3; 4; 5', ',|;')
 ```
 
 ## Conclusion
