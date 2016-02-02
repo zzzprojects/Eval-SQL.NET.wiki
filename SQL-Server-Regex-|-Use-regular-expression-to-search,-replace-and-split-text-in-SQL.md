@@ -148,9 +148,9 @@ SQL [Regex Replace](https://msdn.microsoft.com/en-us/library/system.text.regular
 DECLARE @post VARCHAR(800) = 'website: http://zzzprojects.com'
 
 SET @post = SQLNET::New('
-string input = post;
-string pattern = @"(https?:\/\/(?:www\.|(?!www))[^\s\.]+\.[^\s]{2,}|www\.[^\s]+\.[^\s]{2,})";
-string replacement = "<a href=\"$1\">$1</a>";
+var input = post;
+var pattern = @"(https?:\/\/(?:www\.|(?!www))[^\s\.]+\.[^\s]{2,}|www\.[^\s]+\.[^\s]{2,})";
+var replacement = "<a href=\"$1\">$1</a>";
 
 return Regex.Replace(input, pattern, replacement);
 ').Val('post', @post).EvalString()
