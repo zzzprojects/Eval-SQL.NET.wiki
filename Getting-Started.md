@@ -232,6 +232,8 @@ By now, you probably have a **TON** of question about security, performance. Don
 
 Read the **[FAQ](https://github.com/zzzprojects/Eval-SQL.NET/wiki/FAQ)** to get you answered.
 
+You still have questions? info@zzzprojects.com
+
 ## Conclusion
 This short introduction to Eval SQL.NET demonstrated how easy was to use C# inside SQL.
 
