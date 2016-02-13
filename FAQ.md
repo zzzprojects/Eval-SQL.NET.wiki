@@ -1,1 +1,48 @@
-_Coming very soon_
+## Frequently Asked Questions
+ - Bug Fixing
+ - Performance
+ - Security
+ - SQL Injection
+
+## Bug Fixing
+You find a bug when compiling? Report it and it will be fixed usually within one business day.
+
+## Performance
+You are worried about performance? Don’t worry, Eval SQL is super-fast and can evaluate over 30000 expression under one second!
+
+Eval SQL.NET is obviously slower then T-SQL Function but become soon faster as the complexity increase.
+
+Keep in mind that both function and Eval SQL.NET should never be used over PURE SQL with large data.
+
+```sql
+DECLARE @startTime DATETIME,
+@endTime DATETIME
+
+DECLARE @I INT = 0
+DECLARE @sqlnet SQLNET = SQLNET::New('i + 1')
+
+SET @startTime = GETDATE()
+
+WHILE @I < 30000
+    BEGIN
+        SET @I = @sqlnet.Val('i', @I).EvalInt()
+    END
+
+SET @endTime = GETDATE()
+PRINT 'StartTime = ' + CONVERT(VARCHAR(30), @startTime, 121)
+PRINT 'EndTime = ' + CONVERT(VARCHAR(30), @endTime, 121)
+PRINT 'Duration = ' + CONVERT(VARCHAR(30), @endTime - @starttime, 114)
+```
+
+## Security
+SQL CLR allow three type of permission:
+- SAFE
+- EXTERNAL_ACCESS
+- UNSAFE
+Eval SQL.NET support all types and is installed by default with SAFE permissions.
+Read more about **[SQL CLR Permissions](https://msdn.microsoft.com/en-CA/library/ms345101.aspx)**
+
+## SQL Injection
+This library allow to use parameter, so no SQL Injection is possible!
+
+However if you build the string to evaluate as you build a dynamic SQL, then there is nothing we can do for you.
