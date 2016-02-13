@@ -20,6 +20,10 @@
 - [SQL Server File Operation][sql_server_file_operation]
 - [SQL Server Regex][sql_server_regex]
 	
+[Best Practices][best_practices]
+
+[FAQ][faq]
+
 [PRO License][pro_license]
 
 [getting_started]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Getting-Started
@@ -33,4 +37,6 @@
 [sql_server_file_operation]:https://github.com/zzzprojects/Eval-SQL.NET/wiki/SQL-Server-File-Operation-%7C-xp_cmdshell-alternative-to-read-and-write-files-in-SQL
 [sql_server_regex]:https://github.com/zzzprojects/Eval-SQL.NET/wiki/SQL-Server-Regex-%7C-Use-regular-expression-to-search,-replace-and-split-text-in-SQL
 
+[best_practices]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/Best-Practices
+[faq]: https://github.com/zzzprojects/Eval-SQL.NET/wiki/FAQ
 [pro_license]:https://github.com/zzzprojects/Eval-SQL.NET/wiki/PRO-License
