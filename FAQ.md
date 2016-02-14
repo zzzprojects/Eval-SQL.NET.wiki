@@ -18,8 +18,10 @@ Keep in mind that both function and Eval SQL.NET should never be used over PURE 
 DECLARE @startTime DATETIME,
 @endTime DATETIME
 
-DECLARE @I INT = 0
-DECLARE @sqlnet SQLNET = SQLNET::New('i + 1')
+DECLARE @I INT = -1
+DECLARE @sqlnet SQLNET = SQLNET::New('var list = new List<int>() { 1, 2, 3, 4, 5};i + 1')
+-- LET Compile the expression to check the compiled performance
+SET @I = @sqlnet.Val('i', @I).EvalInt()
 
 SET @startTime = GETDATE()
 
