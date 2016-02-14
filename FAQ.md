@@ -8,7 +8,7 @@
 You find a bug when compiling? Report it and it will be fixed usually within one business day.
 
 ## Performance
-You are worried about performance? Don’t worry, Eval SQL is super-fast and can evaluate over 30000 expression under one second!
+You are worried about performance? Don’t worry, Eval SQL is super-fast and can evaluate over 75000 expression under one second!
 
 Eval SQL.NET is obviously slower then T-SQL Function but become soon faster as the complexity increase.
 
@@ -19,13 +19,13 @@ DECLARE @startTime DATETIME,
 @endTime DATETIME
 
 DECLARE @I INT = -1
-DECLARE @sqlnet SQLNET = SQLNET::New('var list = new List<int>() { 1, 2, 3, 4, 5};i + 1')
+DECLARE @sqlnet SQLNET = SQLNET::New('i + 1')
 -- LET Compile the expression to check the compiled performance
 SET @I = @sqlnet.Val('i', @I).EvalInt()
 
 SET @startTime = GETDATE()
 
-WHILE @I < 30000
+WHILE @I < 75000
     BEGIN
         SET @I = @sqlnet.Val('i', @I).EvalInt()
     END
