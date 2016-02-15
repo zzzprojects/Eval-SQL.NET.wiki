@@ -8,7 +8,7 @@
 You find a bug when compiling? Report it and it will be fixed usually within one business day.
 
 ## Performance
-You are worried about performance? Don’t worry, Eval SQL is super-fast and can evaluate over 75000 expression under one second!
+You are worried about performance? Don’t worry, Eval SQL is super-fast and can evaluate over 125000 expression under one second!
 
 Eval SQL.NET is obviously slower then T-SQL Function but become soon faster as the complexity increase.
 
@@ -25,9 +25,9 @@ SET @I = @sqlnet.Val('i', @I).EvalInt()
 
 SET @startTime = GETDATE()
 
-WHILE @I < 75000
+WHILE @I < 125000
     BEGIN
-        SET @I = @sqlnet.Val('i', @I).EvalInt()
+        SET @I = @sqlnet.ValueInt('i', @I).EvalInt()
     END
 
 SET @endTime = GETDATE()
