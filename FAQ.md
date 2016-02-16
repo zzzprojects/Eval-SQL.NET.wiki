@@ -1,5 +1,6 @@
 ## Frequently Asked Questions
  - Bug Fixing
+ - Namespace
  - Performance
  - Security
  - SQL Injection
@@ -7,6 +8,27 @@
 ## Bug Fixing
 You find a bug when compiling? Report it and it will be fixed usually within one business day.
 
+## Namespace
+All namespace support by SQL a
+
+- CustomMarshalers
+- Microsoft.VisualBasic
+- Microsoft.VisualC
+- mscorlib
+- System
+- System.Configuration
+- System.Data
+- System.Data.OracleClient
+- System.Data.SqlXml
+- System.Deployment
+- System.Security
+- System.Transactions
+- System.Web.Services
+- System.Xml
+- System.Core.dll
+- System.Xml.Linq.dll
+
+See the [Supported .NET Framework Libraries](https://msdn.microsoft.com/en-us/library/ms403279.aspx)
 ## Performance
 You are worried about performance? Don’t worry, Eval SQL is super-fast and can evaluate over 125,000 expressions in a loop under one second and over 500,000 using a table!
 
