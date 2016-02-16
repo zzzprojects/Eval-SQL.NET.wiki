@@ -38,10 +38,6 @@ Let us know if you believe we have missing some.
 ## Performance
 You are worried about performance? Don’t worry, Eval SQL is super-fast and can evaluate over 125,000 expressions in a loop under one second and over 500,000 using a table!
 
-Eval SQL.NET is obviously slower then T-SQL Function but become soon faster as the complexity increase.
-
-Keep in mind that both function and Eval SQL.NET should never be used over PURE SQL with large data.
-
 ```sql
 DECLARE @startTime DATETIME,
 @endTime DATETIME
