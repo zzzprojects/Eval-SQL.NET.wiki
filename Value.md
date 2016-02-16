@@ -8,8 +8,8 @@ Add or update a value associated with the specified key.
 - ValueChars
 - ValueDateTime
 - ValueGuid
-- ValueInt | ValueInt32
 - ValueInt16 | ValueShort | ValueTinyInt
+- ValueInt32 | ValueInt 
 - ValueInt64 | ValueLong | ValueBigInt
 - ValueString
 - ValueXml
