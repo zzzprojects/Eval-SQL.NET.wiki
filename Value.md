@@ -1,6 +1,6 @@
 ## Value
 Add or update a value associated with the specified key.
-- Val | Value (for SQL Variant)
+- Val | Value (SQL_Variant)
 - ValueBinary
 - ValueBool | ValueBoolean
 - ValueByte
