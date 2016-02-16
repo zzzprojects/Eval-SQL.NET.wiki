@@ -30,6 +30,7 @@ All namespace support by SQL CLR are supported by Eval SQL.NET.
 - System.Xml.Linq.dll
 
 All common namespace and extensions method can be used without specifying the fullname.
+
 You can see the full list [here](https://github.com/zzzprojects/Eval-SQL.NET/blob/master/src/Z.Expressions.SqlServer.Eval/EvalContext/EvalContext.RegisterDefaultAlias.cs)
 
 Let us know if you believe we have missing some.
