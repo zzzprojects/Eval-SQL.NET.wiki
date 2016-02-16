@@ -31,8 +31,8 @@ SELECT SQLNET::New('"ZZZ " + x').ValueString('x', 'Projects').Eval()
 > For maximum performance, the right Value[Type] should be always used over Val && Value 
 
 
-## Nullable Value
-To use nullable value, specify the type in the key
+## ValueNullable
+Nullable value are used like "int?"
 
 ```sql
 DECLARE @x1 INT = NULL;
