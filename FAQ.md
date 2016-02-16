@@ -9,8 +9,9 @@
 You find a bug when compiling? Report it and it will be fixed usually within one business day.
 
 ## Namespace
-All namespace support by SQL a
+All namespace support by SQL CLR are supported by Eval SQL.NET
 
+[Supported .NET Framework Libraries](https://msdn.microsoft.com/en-us/library/ms403279.aspx)
 - CustomMarshalers
 - Microsoft.VisualBasic
 - Microsoft.VisualC
@@ -28,7 +29,6 @@ All namespace support by SQL a
 - System.Core.dll
 - System.Xml.Linq.dll
 
-See the [Supported .NET Framework Libraries](https://msdn.microsoft.com/en-us/library/ms403279.aspx)
 ## Performance
 You are worried about performance? Don’t worry, Eval SQL is super-fast and can evaluate over 125,000 expressions in a loop under one second and over 500,000 using a table!
 
