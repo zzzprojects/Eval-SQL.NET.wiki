@@ -38,8 +38,8 @@ SELECT SQLNET::New('"ZZZ " + x').ValueString('x', 'Projects').Eval()
 - ValueBytes
 - ValueDateTime
 - ValueGuid
-- ValueInt | ValueInt32
 - ValueInt16 | ValueShort | ValueTinyInt
+- ValueInt32 | ValueInt
 - ValueInt64 | ValueLong | ValueBigInt
 
 ```sql
