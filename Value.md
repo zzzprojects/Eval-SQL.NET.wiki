@@ -1,10 +1,18 @@
 ## Value
 Add or update a value associated with the specified key.
-- Val(string key, object value)
-- Value(string, object value)
-- ValueBinary(string key, byte[] value)
-- ValueString(string key, string value) // support VARCHAR(MAX)
-- ValueXml(string key, SqlXml value)
+- Val | Value (for SQL Variant)
+- ValueBinary
+- ValueBool | ValueBoolean
+- ValueByte
+- ValueBytes
+- ValueChars
+- ValueDateTime
+- ValueGuid
+- ValueInt | ValueInt32
+- ValueInt16 | ValueShort | ValueTinyInt
+- ValueInt64 | ValueLong | ValueBigInt
+- ValueString
+- ValueXml
 
 ```sql
 -- SELECT 3
@@ -19,6 +27,9 @@ SELECT SQLNET::New('x.Length').ValueBinary('x', 0x11).Eval()
 -- SELECT 'ZZZ Projects'
 SELECT SQLNET::New('"ZZZ " + x').ValueString('x', 'Projects').Eval()
 ```
+
+> For maximum performance, the right Value[Type] should be always used over Val && Value 
+
 
 ## Nullable Value
 To use nullable value, specify the type in the key
