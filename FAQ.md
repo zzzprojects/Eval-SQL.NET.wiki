@@ -9,7 +9,7 @@
 You find a bug when compiling? Report it and it will be fixed usually within one business day.
 
 ## Namespace
-All namespace support by SQL CLR are supported by Eval SQL.NET
+All namespace support by SQL CLR are supported by Eval SQL.NET.
 
 [Supported .NET Framework Libraries](https://msdn.microsoft.com/en-us/library/ms403279.aspx)
 - CustomMarshalers
@@ -28,6 +28,11 @@ All namespace support by SQL CLR are supported by Eval SQL.NET
 - System.Xml
 - System.Core.dll
 - System.Xml.Linq.dll
+
+All common namespace and extensions method can be used without specifying the fullname.
+You can see the full list [here](https://github.com/zzzprojects/Eval-SQL.NET/blob/master/src/Z.Expressions.SqlServer.Eval/EvalContext/EvalContext.RegisterDefaultAlias.cs)
+
+Let us know if you believe we have missing some.
 
 ## Performance
 You are worried about performance? Don’t worry, Eval SQL is super-fast and can evaluate over 125,000 expressions in a loop under one second and over 500,000 using a table!
