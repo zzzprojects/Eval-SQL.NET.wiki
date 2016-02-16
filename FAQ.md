@@ -36,7 +36,7 @@ You can see the full list [here](https://github.com/zzzprojects/Eval-SQL.NET/blo
 Let us know if you believe we have missing some.
 
 ## Performance
-You are worried about performance? Don’t worry, Eval SQL is super-fast and can evaluate over 150,000 expressions in a loop under one second and over 500,000 using a table!
+You are worried about performance? Don’t worry, Eval SQL is super-fast and can evaluate over 150,000 expressions in a loop under one second and over 1,000,000 using a table!
 
 ```sql
 DECLARE @startTime DATETIME,
