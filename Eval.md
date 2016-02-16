@@ -1,6 +1,5 @@
 ## Eval
 Evaluate the code or expression and return the result.
-
 - _Eval_
 - _EvalBigInt_
 - _EvalBit_
@@ -19,6 +18,18 @@ DECLARE @value_decimal DECIMAL(18, 2) = CAST(@sqlnet.Eval() AS DECIMAL(18, 2))
 -- SELECT 3, 3, 3.00
 SELECT @value_variant, @value_int, @value_decimal
 ```
+
+## EvalReadAccess
+Evaluate the code or expression allowing "Read" and return the result.
+
+- _EvalReadAccess_
+- _EvalReadAccessBigInt_
+- _EvalReadAccessBit_
+- _EvalReadAccessInt_
+- _EvalReadAccessSmallInt_
+- _EvalReadAccessString_
+- _EvalReadAccessTinyInt_
+- _EvalReadAccessSQLNET_
 
 ## EvalSQLNET
 Evaluate the code or expression and return a new SQLNET object with the result in the parameter name "value"
