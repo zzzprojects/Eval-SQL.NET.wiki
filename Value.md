@@ -1,17 +1,17 @@
 ## Value
 Add or update a value associated with the specified key.
 - Val | Value (SQL_Variant)
+- ValueBigInt
 - ValueBinary
-- ValueBool | ValueBoolean
+- ValueBoolean
 - ValueByte
 - ValueBytes
 - ValueChars
 - ValueDateTime
 - ValueGuid
-- ValueInt16 | ValueShort | ValueTinyInt
-- ValueInt32 | ValueInt 
-- ValueInt64 | ValueLong | ValueBigInt
+- ValueInt 
 - ValueString
+- ValueTinyInt
 - ValueXml
 
 ```sql
@@ -33,14 +33,14 @@ SELECT SQLNET::New('"ZZZ " + x').ValueString('x', 'Projects').Eval()
 
 ## ValueNullable
 - Val | Value (require to specify the type in the key "int? x")
-- ValueBool | ValueBoolean
+- ValueBigInt
+- ValueBoolean
 - ValueByte
 - ValueBytes
 - ValueDateTime
 - ValueGuid
-- ValueInt16 | ValueShort | ValueTinyInt
-- ValueInt32 | ValueInt
-- ValueInt64 | ValueLong | ValueBigInt
+- ValueInt
+- ValueTinyInt
 
 ```sql
 DECLARE @x1 INT = NULL;
