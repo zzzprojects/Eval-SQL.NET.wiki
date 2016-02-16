@@ -32,7 +32,15 @@ SELECT SQLNET::New('"ZZZ " + x').ValueString('x', 'Projects').Eval()
 
 
 ## ValueNullable
-Nullable value are used like "int?"
+- Val | Value (require to specify the type in the key "int? x")
+- ValueBool | ValueBoolean
+- ValueByte
+- ValueBytes
+- ValueDateTime
+- ValueGuid
+- ValueInt | ValueInt32
+- ValueInt16 | ValueShort | ValueTinyInt
+- ValueInt64 | ValueLong | ValueBigInt
 
 ```sql
 DECLARE @x1 INT = NULL;
@@ -41,10 +49,10 @@ DECLARE @x2 INT = 2;
 DECLARE @sqlnet SQLNET = SQLNET::New('x.HasValue ? x.Value + 1 : 0');
 
 -- SELECT 0
-SELECT @sqlnet.Val('int? x', @x1).EvalInt()
+SELECT @sqlnet.ValueNullableInt('x', @x1).EvalInt()
 
 -- SELECT 3
-SELECT @sqlnet.Val('int? x', @x2).EvalInt()
+SELECT @sqlnet.ValueNullableInt('x', @x2).EvalInt()
 ```
 
 ## ValueSQLNET
