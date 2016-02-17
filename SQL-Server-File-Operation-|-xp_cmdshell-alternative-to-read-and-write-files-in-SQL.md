@@ -97,14 +97,14 @@ backupDirectory.Create();
 // GET file to backup
 var backupFiles = desktopDirectory.GetFiles("*.txt")
                                   .Where(x => x.CreationTime < DateTime.Now.AddDays(-3))
-								  .ToList();
+                                  .ToList();
 
 // COPY files to backup directory
 backupFiles.ForEach(x => x.CopyTo(x.FullName.Replace(path, backupPath)));
 
 // RETURN the number of affected files
 return backupFiles.Count;
-').Impersonate().EvalInt()
+').Impersonate().EvalReadAccessInt()
 ```
 
 ### SQL File Operation – Better readability
