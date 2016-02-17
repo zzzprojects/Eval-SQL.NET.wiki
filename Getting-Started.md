@@ -180,7 +180,7 @@ VALUES  ( 'info@zzzprojects.com' ),
 
 -- "Regex" is optional, you can directly use IsMatch
 DECLARE @valid_email SQLNET = SQLNET::New('Regex.IsMatch(email, pattern')
-                                     .ValueString('pattern', @regex)
+                                     .ValueString('pattern', @regex).Root()
 
 -- SELECT 'invalid.com'
 SELECT  *
