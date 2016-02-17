@@ -74,3 +74,16 @@ Read more about **[SQL CLR Permissions](https://msdn.microsoft.com/en-CA/library
 This library allow to use parameter, so no SQL Injection is possible!
 
 However if you build the string to evaluate as you build a dynamic SQL, then there is nothing we can do for you.
+
+## Decimal throw an error!
+In C#, decimal must be suffixed with "m" to make them valid. By default "1.1" in C# is a double which cannot be added with decimal value.
+
+```sql
+// Trow exception
+SELECT SQLNET::New('(x)+1.1234').Val('x', 1.1).Eval()
+```
+
+```sql
+-- SELECT 2.2234
+SELECT SQLNET::New('(x)+1.1234m').Val('x', 1.1).Eval()
+```
