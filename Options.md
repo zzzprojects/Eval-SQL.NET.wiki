@@ -53,4 +53,11 @@ EXEC dbo.SQLNET_EvalResultSet @sqlnet
 > Impersonate the current execution context under which the routine is executing.
 
 ## Root()
-TBD
+Root is required when the expression already specified value.  This feature has been added to allow Parallelism.
+
+```csharp
+DECLARE @sqlnet SQLNET = SQLNET::New('x+y').ValueInt('y', 2).Root()
+
+-- SELECT 3
+SELECT @sqlnet.ValueInt('x', 1).EvalInt()
+```
