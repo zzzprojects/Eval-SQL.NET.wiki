@@ -59,7 +59,7 @@ DECLARE @valid_email SQLNET = SQLNET::New('Regex.IsMatch(email,
 @"^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$")')
 
 -- SELECT 'invalid.com'
-SELECT * FROM @customer WHERE @valid_email.Val('email', Email).EvalBit() = 0
+SELECT * FROM @customer WHERE @valid_email.ValueString('email', Email).EvalBit() = 0
 ```
 
 ### SQL Regex - Match
@@ -84,7 +84,7 @@ string value = Regex.Match(shortDescription,
 
 return value != "" ? value : null;
 ')
-	                          .Val('shortDescription', @shortDescription)
+	                          .ValueString('shortDescription', @shortDescription)
 						      .EvalString();
     END
 
@@ -121,7 +121,7 @@ foreach(Match match in matches)
 }
 
 return list;
-').Val('post', @post)
+').ValueString('post', @post)
 
 
 INSERT  INTO @websites
@@ -154,7 +154,7 @@ var pattern = @"(https?:\/\/(?:www\.|(?!www))[^\s\.]+\.[^\s]{2,}|www\.[^\s]+\.[^
 var replacement = "<a href=\"$1\">$1</a>";
 
 return Regex.Replace(input, pattern, replacement);
-').Val('post', @post).EvalString()
+').ValueString('post', @post).EvalString()
 
 -- SELECT 'website: <a href="http://zzzprojects.com">http://zzzprojects.com</a>'
 SELECT @post
@@ -180,7 +180,7 @@ RETURNS @split TABLE ( item VARCHAR(8000) )
     BEGIN
         DECLARE @regex_split SQLNET = SQLNET::New('Regex.Split(input, pattern)')
                                              .ValueString('input', @input)
-                                             .Val('pattern', @pattern)
+                                             .ValueString('pattern', @pattern)
 
         INSERT  INTO @split
                 SELECT  CAST(Value_1 AS VARCHAR(8000))
