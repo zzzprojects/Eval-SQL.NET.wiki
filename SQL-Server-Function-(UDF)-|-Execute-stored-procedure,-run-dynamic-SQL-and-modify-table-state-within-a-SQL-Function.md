@@ -34,27 +34,11 @@ You need to write a function but the code soon becomes very complex and unmainta
 Eval SQL.NET improves the readability and maintainability of complex functions by using well-known C# objects.
 
 ```sql
-CREATE FUNCTION [dbo].[fn_Split]
-    (
-      @input VARCHAR(MAX) ,
-      @pattern VARCHAR(8000) = ','
-    )
-RETURNS @split TABLE ( item VARCHAR(8000) )
-    BEGIN
-        DECLARE @regex_split SQLNET = SQLNET::New('Regex.Split(input, pattern)')
-                                             .ValueString('input', @input)
-                                             .ValueString('pattern', @pattern)
+DECLARE @s VARCHAR(MAX) = '1, 2, 3; 4; 5'
+DECLARE @sqlnet SQLNET = SQLNET::New('Regex.Split(input, ",|;")')
 
-        INSERT  INTO @split
-                SELECT  CAST(Value_1 AS VARCHAR(8000))
-                FROM    [dbo].[SQLNET_EvalTVF_1](@regex_split)
-        RETURN
-    END
-
-GO
-
--- SPLIT with multiple delimiters (',' and ';')
-SELECT * FROM dbo.fn_Split('1, 2, 3; 4; 5', ',|;')
+SELECT  *
+FROM    dbo.SQLNET_EvalTVF_1(@sqlnet.ValueString('input', @s))
 ```
 
 ##### Discussion
