@@ -13,7 +13,7 @@ Evaluate the code or expression and return the result.
 - EvalVarBinary
 
 ```sql
-DECLARE @sqlnet SQLNET = SQLNET::New('x+y').Val('x', 1).Val('y', 2).Root();
+DECLARE @sqlnet SQLNET = SQLNET::New('x+y').ValueInt('x', 1).ValueInt('y', 2).Root();
 
 DECLARE @value_variant SQL_VARIANT = @sqlnet.Eval();
 DECLARE @value_int INT = @sqlnet.EvalInt();
@@ -48,7 +48,7 @@ DECLARE @result SQLNET = @sqlnet.EvalSQLNET()
 
 -- Use the value previously resolved
 -- SELECT 4
-SELECT @result.Code('value.Count').Eval()
+SELECT @result.Code('value.Count').EvalInt()
 ```
 
 > Useful to optimize code with object initialization like Regex.
@@ -90,7 +90,7 @@ RETURNS @split TABLE ( item VARCHAR(8000) )
     BEGIN
         DECLARE @regex_split SQLNET = SQLNET::New('Regex.Split(input, pattern)')
                                              .ValueString('input', @input)
-                                             .Val('pattern', @pattern)
+                                             .ValueString('pattern', @pattern)
 
         INSERT  INTO @split
                 SELECT  CAST(Value_1 AS VARCHAR(8000))
