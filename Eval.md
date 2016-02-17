@@ -9,7 +9,7 @@ Evaluate the code or expression and return the result.
 - _EvalTinyInt_
 
 ```sql
-DECLARE @sqlnet SQLNET = SQLNET::New('x+y').Val('x', 1).Val('y', 2);
+DECLARE @sqlnet SQLNET = SQLNET::New('x+y').Val('x', 1).Val('y', 2).Root();
 
 DECLARE @value_variant SQL_VARIANT = @sqlnet.Eval();
 DECLARE @value_int INT = @sqlnet.EvalInt();
