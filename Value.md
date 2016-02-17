@@ -16,10 +16,10 @@ Add or update a value associated with the specified key.
 
 ```sql
 -- SELECT 3
-SELECT SQLNET::New('x+1').Val('x', 2).Eval()
+SELECT SQLNET::New('x+1').ValueInt('x', 2).EvalInt()
 
 -- SELECT 3
-SELECT SQLNET::New('x+1').Value('x', 2).Eval()
+SELECT SQLNET::New('x+1').ValueInt('x', 2).EvalInt()
 
 -- SELECT 1
 SELECT SQLNET::New('x.Length').ValueBinary('x', 0x11).Eval()
