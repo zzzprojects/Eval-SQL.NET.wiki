@@ -66,10 +66,10 @@ VALUES  ( 2, 4, 6 ),
 -- 22
 -- 32
 DECLARE @sqlnet SQLNET = SQLNET::New('x*y+z')
-SELECT  @sqlnet.Val('x', X)
-               .Val('y', Y)
-               .Val('z', Z)
-               .Eval()
+SELECT  @sqlnet.ValueInt('x', X)
+               .ValueInt('y', Y)
+               .ValueInt('z', Z)
+               .EvalInt()
 FROM    @table
 ```
 #### Using table formula & variables
@@ -92,9 +92,9 @@ VALUES  ( 'x*y+z', 2, 4, 6 ),
 -- 36
 DECLARE @sqlnet SQLNET = SQLNET::New('')
 SELECT  @sqlnet.Code(Formula)
-               .Val('x', X)
-               .Val('y', Y)
-               .Val('z', Z).Eval()
+               .ValueInt('x', X)
+               .ValueInt('y', Y)
+               .ValueInt('z', Z).EvalInt()
 FROM    @table
 ```
 
@@ -180,7 +180,7 @@ VALUES  ( 'info@zzzprojects.com' ),
 
 -- "Regex" is optional, you can directly use IsMatch
 DECLARE @valid_email SQLNET = SQLNET::New('Regex.IsMatch(email, pattern')
-                                     .Val('pattern', @regex)
+                                     .ValueString('pattern', @regex)
 
 -- SELECT 'invalid.com'
 SELECT  *
