@@ -51,3 +51,6 @@ return dir.GetFiles("*.*").Select(x => x.FullName).OrderBy(x => x).ToList();')
 EXEC dbo.SQLNET_EvalResultSet @sqlnet
 ```
 > Impersonate the current execution context under which the routine is executing.
+
+## Root()
+TBD
