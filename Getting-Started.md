@@ -16,7 +16,7 @@ In short, this library allow to evaluate dynamically C# expression directly in T
 
 ```sql
 -- SELECT 3
-SELECT SQLNET::New('x+y').Val('x', 1).Val('y', 2).Eval()
+SELECT SQLNET::New('x+y').ValueInt('x', 1).ValueInt('y', 2).EvalInt()
 ```
 
 ## Step
@@ -44,9 +44,9 @@ DECLARE @z INT = 6
 DECLARE @result INT
 
 SET @result = SQLNET::New('x*y+z')
-                     .Val('x', @x)
-                     .Val('y', @y)
-                     .Val('z', @z)
+                     .ValueInt('x', @x)
+                     .ValueInt('y', @y)
+                     .ValueInt('z', @z)
                      .EvalInt()
 
 -- SELECT 14
@@ -200,7 +200,7 @@ DECLARE @post VARCHAR(MAX) = 'zzz ... zzz... http://zzzprojects.com ... zzzz
 -- "Regex" is optional, you can directly use Matches
 DECLARE @sqlnet SQLNET = SQLNET::New('Regex.Matches(input, pattern)')
                                 .ValueString('input', @post)
-								.Val('pattern', @regex)
+								.ValueString('pattern', @regex)
 
 -- INSERT result in table
 INSERT  INTO @websites
@@ -218,14 +218,14 @@ SELECT * FROM @websites
 ## API Overview
 Let take a very short overview with the API
 ```sql
-SELECT SQLNET::New('x+y').Val('x', 1).Val('y', 2).Eval()
+SELECT SQLNET::New('x+y').ValueInt('x', 1).ValueInt('y', 2).EvalInt()
 ```
 
 - **SQLNET**: A CLR Type created by Eval SQL.NET library
 - "**::**": This is how you call static method in SQL CLR
 - **New**: A static method which create a new instance of SQLNET Type
-- **Val**: Set a value for a specific parameter name used in the expression
-- **Eval**: Evaluate the expression and return the result
+- **ValueInt**: Set a int value for a specific parameter name used in the expression
+- **EvalInt**: Evaluate the expression and return a result of type INT
 
 ## FAQ
 By now, you probably have a **TON** of question about security, performance. Don't worry, this library have you covered!
