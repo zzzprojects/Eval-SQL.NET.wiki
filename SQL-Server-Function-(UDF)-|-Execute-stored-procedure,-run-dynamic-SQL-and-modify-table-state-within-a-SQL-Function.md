@@ -43,7 +43,7 @@ RETURNS @split TABLE ( item VARCHAR(8000) )
     BEGIN
         DECLARE @regex_split SQLNET = SQLNET::New('Regex.Split(input, pattern)')
                                              .ValueString('input', @input)
-                                             .Val('pattern', @pattern)
+                                             .ValueString('pattern', @pattern)
 
         INSERT  INTO @split
                 SELECT  CAST(Value_1 AS VARCHAR(8000))
@@ -89,7 +89,7 @@ catch (Exception ex)
 {
 	return x;
 }
-').Val('x', @x).Val('y', @y).EvalInt()
+').ValueInt('x', @x).ValueInt('y', @y).EvalInt()
 
     END
 
@@ -122,7 +122,7 @@ defaultCommand.CommandText = "[PROCEDURE_NAME]";
 defaultCommand.CommandType = CommandType.StoredProcedure;
 defaultCommand.Parameters.AddWithValue("name", name);
 return defaultCommand.ExecuteScalar();
-').Val('name', 'zzz').Eval()
+').ValueString('name', 'zzz').Eval()
 
     END
 ```
@@ -158,7 +158,7 @@ using(var connection = new SqlConnection(s))
 		return command.ExecuteNonQuery();
 	}
 }
-').Val('sql', @sql).EvalInt()
+').ValueString('sql', @sql).EvalInt()
 
     END
 
@@ -199,7 +199,7 @@ using(var connection = new SqlConnection(s))
 		return dt.Rows.Count;
 	}
 }
-').Val('sql', @sql).EvalInt()
+').ValueString('sql', @sql).EvalInt()
 
     END
 
