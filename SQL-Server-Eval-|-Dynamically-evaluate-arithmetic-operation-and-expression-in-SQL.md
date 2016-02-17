@@ -28,7 +28,7 @@ VALUES  ( 'x+y*z', 1, 2, 3 ),
 
 -- SELECT 7
 -- SELECT 9
-SELECT  SQLNET::New(Formula).Val('x', X).Val('y', Y).Val('z', Z).EvalInt()
+SELECT  SQLNET::New(Formula).ValueInt('x', X).ValueInt('y', Y).ValueInt('z', Z).EvalInt()
 FROM    @tableFormula
 ```
 
@@ -68,9 +68,9 @@ DECLARE @customFilter SQLNET = SQLNET::New('quantity > 3 && price > 0')
 -- SELECT 15, 2.00, $30.00
 -- SELECT 84, 5.00, $420.00
 SELECT  * ,
-        @customColumn.Val('quantity', Quantity).Val('price', Price).EvalString()
+        @customColumn.ValueInt('quantity', Quantity).Val('price', Price).EvalString()
 FROM    @items
-WHERE   @customFilter.Val('quantity', Quantity).Val('price', Price).EvalBit() = 1
+WHERE   @customFilter.ValueInt('quantity', Quantity).Val('price', Price).EvalBit() = 1
 ```
 ### SQL Eval - Dynamic Expression
 ##### Problem
@@ -134,7 +134,7 @@ RETURNS @split TABLE ( item VARCHAR(8000) )
     BEGIN
         DECLARE @regex_split SQLNET = SQLNET::New('Regex.Split(input, pattern)')
                                              .ValueString('input', @input)
-                                             .Val('pattern', @pattern)
+                                             .ValueString('pattern', @pattern)
 
         INSERT  INTO @split
                 SELECT  CAST(Value_1 AS VARCHAR(8000))
