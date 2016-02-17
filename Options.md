@@ -23,14 +23,14 @@ Dispose object and delegate from the cache
 
 ```sql
 DECLARE @sqlnet SQLNET = SQLNET::New('x + y')
-	
+
 SELECT  @sqlnet
-	.Val('x', ColumnValueX)
-	.Val('y', ColumnValueY)
-	.Eval()
+    .ValueInt('x', ColumnValueX)
+    .ValueInt('y', ColumnValueY)
+    .EvalInt()
 FROM TableFormula
 
-@sqlnet.Dispose()
+DECLARE @dispose BIT = @sqlnet.Dispose()
 ```
 
 > Don't worry, we have you covered! Object and Delegate are automatically disposed after a period of time without activity.
