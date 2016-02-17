@@ -1,12 +1,16 @@
 ## Eval
 Evaluate the code or expression and return the result.
-- _Eval_
-- _EvalBigInt_
-- _EvalBit_
-- _EvalInt_
-- _EvalSmallInt_
-- _EvalString_
-- _EvalTinyInt_
+- Eval
+- EvalBigInt
+- EvalBinary
+- EvalBit
+- EvalDateTime
+- EvalInt
+- EvalSmallInt
+- EvalString
+- EvalTinyInt
+- EvalUniqueIdentifier
+- EvalVarBinary
 
 ```sql
 DECLARE @sqlnet SQLNET = SQLNET::New('x+y').Val('x', 1).Val('y', 2).Root();
@@ -22,14 +26,17 @@ SELECT @value_variant, @value_int, @value_decimal
 ## EvalReadAccess
 Evaluate the code or expression allowing "Read" and return the result.
 
-- _EvalReadAccess_
-- _EvalReadAccessBigInt_
-- _EvalReadAccessBit_
-- _EvalReadAccessInt_
-- _EvalReadAccessSmallInt_
-- _EvalReadAccessString_
-- _EvalReadAccessTinyInt_
-- _EvalReadAccessSQLNET_
+- EvalReadAccess
+- EvalReadAccessBigInt
+- EvalReadAccessBinary
+- EvalReadAccessBit
+- EvalReadAccessDateTime
+- EvalReadAccessInt
+- EvalReadAccessSmallInt
+- EvalReadAccessString
+- EvalReadAccessTinyInt
+- EvalReadAccessUniqueIdentifier
+- EvalReadAccessVarBinary
 
 ## EvalSQLNET
 Evaluate the code or expression and return a new SQLNET object with the result in the parameter name "value"
