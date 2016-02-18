@@ -149,12 +149,12 @@ using(var connection = new SqlConnection(conn))
 
     END
 
-GO
+    GO
 
 DECLARE @conn VARCHAR(8000) = 'Data Source=XPS8700;Initial Catalog=SqlServerEval_Debug;Integrated Security=True'
 DECLARE @sql VARCHAR(8000) = 'UPDATE [Table_1] SET Value = -1 WHERE Name = ''zzz'''
--- SELECT 2
-SELECT  dbo.fn_modify_table_state(@conn, @sql)
+
+DECLARE @rowAffecteds INT =  dbo.fn_modify_table_state(@conn, @sql)
 ```
 > Using this feature is highly **NOT RECOMMANDED**.
 
