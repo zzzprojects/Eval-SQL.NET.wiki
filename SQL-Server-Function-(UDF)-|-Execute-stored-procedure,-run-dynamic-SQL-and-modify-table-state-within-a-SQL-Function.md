@@ -127,30 +127,34 @@ You need to insert, update or delete data within a function but you receive the 
 Eval SQL.NET makes it possible to modify table state (insert, update and delete) within a T-SQL function.
 
 ```sql
-CREATE FUNCTION [dbo].[fn_modify_table_state] ( @sql VARCHAR(8000) )
+CREATE FUNCTION [dbo].[fn_modify_table_state]
+    (
+      @conn VARCHAR(8000) ,
+      @sql VARCHAR(8000)
+    )
 RETURNS INT
 AS
     BEGIN
         RETURN SQLNET::New('
-var s = "Data Source=XPS8700;Initial Catalog=SqlServerEval;Integrated Security=True";
-using(var connection = new SqlConnection(s))
+using(var connection = new SqlConnection(conn))
 {
-	connection.Open();
+    connection.Open();
 
-	using(var command = new SqlCommand(sql, connection))
-	{
-		return command.ExecuteNonQuery();
-	}
+    using(var command = new SqlCommand(sql, connection))
+    {
+        return command.ExecuteNonQuery();
+    }
 }
-').ValueString('sql', @sql).EvalInt()
+').ValueString('conn', @conn).ValueString('sql', @sql).EvalReadAccessInt()
 
     END
 
-	GO
-	
+GO
+
+DECLARE @conn VARCHAR(8000) = 'Data Source=XPS8700;Initial Catalog=SqlServerEval_Debug;Integrated Security=True'
+DECLARE @sql VARCHAR(8000) = 'UPDATE [Table_1] SET Value = -1 WHERE Name = ''zzz'''
 -- SELECT 2
-SELECT  dbo.fn_modify_table_state('
-   UPDATE [TableName] SET Value = -1 WHERE Name = ''zzz''')
+SELECT  dbo.fn_modify_table_state(@conn, @sql)
 ```
 > Using this feature is highly **NOT RECOMMANDED**.
 
