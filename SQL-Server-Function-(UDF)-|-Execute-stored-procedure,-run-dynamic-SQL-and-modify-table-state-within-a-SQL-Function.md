@@ -168,33 +168,34 @@ You need to “EXECUTE” a string within a function but you receive the SQL err
 Eval SQL.NET makes it possible to run “EXECUTE” and evaluate dynamic expressions within a T-SQL function.
 
 ```sql
-ALTER FUNCTION [dbo].[fn_Exec_Count] ( @sql VARCHAR(8000) )
+CREATE FUNCTION [dbo].[fn_modify_table_state]
+    (
+      @conn VARCHAR(8000) ,
+      @sql VARCHAR(8000)
+    )
 RETURNS INT
 AS
     BEGIN
         RETURN SQLNET::New('
-var dt = new DataTable();
-var s = "Data Source=XPS8700;Initial Catalog=SqlServer_Eval;Integrated Security=True";
-using(var connection = new SqlConnection(s))
+using(var connection = new SqlConnection(conn))
 {
-	connection.Open();
+    connection.Open();
 
-	using(var command = new SqlCommand())
-	{
-		command.Connection = connection;
-		command.CommandText = "EXEC(''" + sql + "'')"; 
-		dt.Load(command.ExecuteReader());
-		return dt.Rows.Count;
-	}
+    using(var command = new SqlCommand(sql, connection))
+    {
+        return command.ExecuteNonQuery();
+    }
 }
-').ValueString('sql', @sql).EvalInt()
+').ValueString('conn', @conn).ValueString('sql', @sql).EvalReadAccessInt()
 
     END
 
-GO
+    GO
 
--- SELECT 2
-SELECT  dbo.fn_Exec_Count('SELECT 1 UNION SELECT 2')
+DECLARE @conn VARCHAR(8000) = 'Data Source=XPS8700;Initial Catalog=SqlServerEval_Debug;Integrated Security=True'
+DECLARE @sql VARCHAR(8000) = 'UPDATE [Table_1] SET Value = -1 WHERE Name = ''zzz'''
+
+DECLARE @rowAffecteds INT =  dbo.fn_modify_table_state(@conn, @sql)
 ```
 
 > Using this feature is highly **NOT RECOMMANDED**.
