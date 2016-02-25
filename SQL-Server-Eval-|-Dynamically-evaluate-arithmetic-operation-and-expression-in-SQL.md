@@ -119,27 +119,18 @@ You have a complex SQL and you know C# Syntax could make this problem very easy
 Eval SQL.NET improve **readability** and **maintainability** of complex SQL. It supports all [.NET framework class libraries](https://msdn.microsoft.com/en-us/library/gg145045.aspx) (FCL) that are supported by [SQL CLR Framework Libraries](https://msdn.microsoft.com/en-us/library/ms403279.aspx).
 
 ```sql
-CREATE FUNCTION [dbo].[fn_Split]
-    (
-      @input VARCHAR(MAX) ,
-      @pattern VARCHAR(8000) = ','
-    )
-RETURNS @split TABLE ( item VARCHAR(8000) )
-    BEGIN
-        DECLARE @regex_split SQLNET = SQLNET::New('Regex.Split(input, pattern)')
-                                             .ValueString('input', @input)
-                                             .ValueString('pattern', @pattern)
+-- CREATE test
+DECLARE @t TABLE (Id INT , Input VARCHAR(MAX))
+INSERT  INTO @t VALUES  ( 1, '1, 2, 3; 4; 5' ), ( 2, '6;7,8;9,10' )
 
-        INSERT  INTO @split
-                SELECT  CAST(Value_1 AS VARCHAR(8000))
-                FROM    [dbo].[SQLNET_EvalTVF_1](@regex_split)
-        RETURN
-    END
+-- SPLIT with many delimiters: ',' and ';'
+DECLARE @sqlnet SQLNET = SQLNET::New('Regex.Split(input, ",|;")')
 
-GO
-
--- SPLIT with multiple delimiters (',' and ';')
-SELECT * FROM dbo.fn_Split('1, 2, 3; 4; 5', ',|;')
+SELECT  *
+FROM    @t AS A
+        CROSS APPLY ( SELECT    *
+                      FROM      dbo.SQLNET_EvalTVF_1(@sqlnet.ValueString('input', Input))
+                    ) AS B
 ```
 
 ## Conclusion
