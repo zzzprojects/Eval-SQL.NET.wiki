@@ -118,7 +118,7 @@ You have a complex SQL and you know C# Syntax and C# Object could make this prob
 - String.Format
 
 ##### Solution
-Eval SQL.NET improve **readability** and **maintainability** of complex SQL. It supports all [.NET framework class libraries](https://msdn.microsoft.com/en-us/library/gg145045.aspx) (FCL) that are supported by [SQL CLR Framework Libraries](https://msdn.microsoft.com/en-us/library/ms403279.aspx).
+Eval SQL.NET improve **readability** and **maintainability** over complex SQL. It supports all [.NET framework class libraries](https://msdn.microsoft.com/en-us/library/gg145045.aspx) (FCL) that are supported by [SQL CLR Framework Libraries](https://msdn.microsoft.com/en-us/library/ms403279.aspx).
 
 ```sql
 -- CREATE test
