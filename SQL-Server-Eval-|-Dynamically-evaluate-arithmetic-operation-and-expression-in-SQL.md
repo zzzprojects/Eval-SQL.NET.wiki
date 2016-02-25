@@ -137,9 +137,9 @@ FROM    @t AS A
 
 ## Conclusion
 Eval SQL.NET can really be seen in SQL Server as the function “eval()” equivalent of JavaScript. Unlike common solutions limited to very simple math expressions, Eval SQL.NET features go way beyond:
-- Access to C# operators
-- Access to C# keywords
-- Access to C# objects
+- Access to C# Operators
+- Access to C# Keywords
+- Access to C# Objects
 
 Getting better performance than User-Defined Function (UDF) and Table-Valued Function (TVF) is the Icing on the Cake!
 
