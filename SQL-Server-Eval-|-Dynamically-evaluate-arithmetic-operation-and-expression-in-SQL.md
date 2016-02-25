@@ -27,7 +27,7 @@ FROM    @tableFormula
 ```
 
 ## Features
-- <a href="#sql-eval---arithmetic-operation">SQL Eval - Arithmetic Operation</a>
+- <a href="#sql-eval---arithmetic--math-expression">SQL Eval - Arithmetic / Math Expression</a>
 - <a href="#sql-eval---dynamic-expression">SQL Eval - Dynamic Expression</a>
 - <a href="#sql-eval---framework-class-library">SQL Eval - Framework class Library</a>
 
