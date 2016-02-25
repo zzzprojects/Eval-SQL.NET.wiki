@@ -41,7 +41,7 @@ You need to evaluate a dynamic arithmetic operation specified by a trusted user 
 ##### Solution
 Eval SQL.NET supports all C# operators including operators precedence and parenthesis. 
 
-Evaluating an expression is very fast and **scalable**. You can see performance **3-20x faster** than User-Defined Function (UDF) and can evaluate an expression as much as ONE MILLION times under a second.
+Evaluating an expression is very fast and **scalable**. You can see performance **3-20x faster** than User-Defined Function (UDF) and you can evaluate an expression as much as ONE MILLION times under a second.
 
 ```sql
 DECLARE @items TABLE (Quantity INT, Price MONEY)
