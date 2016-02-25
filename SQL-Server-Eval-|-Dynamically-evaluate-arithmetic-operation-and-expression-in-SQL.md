@@ -112,7 +112,7 @@ EXEC Select_Switch 4, 2, 3
 
 ### SQL Eval - Framework class Library
 ##### Problem
-You have a complex SQL and you know C# Syntax could make this problem very easy
+You have a complex SQL and you know C# Syntax and C# Object could make this problem very easy
 - Regex
 - DirectoryInfo / FileInfo
 - String.Format
