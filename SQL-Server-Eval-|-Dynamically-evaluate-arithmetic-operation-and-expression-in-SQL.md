@@ -70,7 +70,7 @@ You need to evaluate and execute a dynamic SQL expression which requires more th
 - try/catch
 
 ##### Solution
-Eval SQL.NET supports almost all C# keywords and features including:
+Eval SQL.NET is **flexible** and supports almost all C# keywords and features including:
 - Anonymous Type
 - Generic Type
 - Lambda Expression
