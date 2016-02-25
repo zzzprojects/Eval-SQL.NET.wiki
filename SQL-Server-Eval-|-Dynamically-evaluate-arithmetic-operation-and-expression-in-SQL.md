@@ -33,7 +33,7 @@ FROM    @tableFormula
 
 ### SQL Eval - Arithmetic / Math Expression
 ##### Problem
-You need to evaluate a dynamic arithmetic operation specified by a trusted user or check a dynamic rule:
+You need to evaluate a dynamic arithmetic operation specified by a trusted user or check a dynamic rule.
 - Dynamic report calculation field
 - Dynamic report query filter
 - Dynamic rule validation
@@ -66,7 +66,7 @@ WHERE   @customFilter.ValueInt('quantity', Quantity).Val('price', Price).EvalBit
 ```
 ### SQL Eval - Dynamic Expression
 ##### Problem
-You need to evaluate and execute a dynamic SQL expression which requires more than basic arithmetic operators
+You need to evaluate and execute a dynamic SQL expression which requires more than basic arithmetic operators.
 - if/else
 - switch/case
 - try/catch
@@ -112,7 +112,7 @@ EXEC Select_Switch 4, 2, 3
 
 ### SQL Eval - Framework class Library
 ##### Problem
-You have a complex SQL and you know C# Syntax and C# Object could make this problem very easy
+You have a complex SQL and you know C# Syntax and C# Object could make this problem very easy.
 - Regex
 - DirectoryInfo / FileInfo
 - String.Format
