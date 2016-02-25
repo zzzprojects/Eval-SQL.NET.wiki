@@ -20,8 +20,8 @@ INSERT  INTO @tableFormula
 VALUES  ( 'x+y*z', 1, 2, 3 ),
         ( '(x+y)*z', 1, 2, 3 )
 
--- Result_0: 7
--- Result_1: 9
+-- Select_0: 7
+-- Select_1: 9
 SELECT  SQLNET::New(Formula).ValueInt('x', X).ValueInt('y', Y).ValueInt('z', Z).EvalInt()
 FROM    @tableFormula
 ```
@@ -42,11 +42,7 @@ You need to execute a dynamic arithmetic operation specified by a trusted user o
 Eval SQL.NET supports C# operators including operators precedence and parenthesis.
 
 ```sql
-DECLARE @items TABLE
-    (
-      Quantity INT ,
-      Price MONEY
-    )
+DECLARE @items TABLE (Quantity INT, Price MONEY)
 
 INSERT  INTO @items
 VALUES  ( 2, 10 ),
@@ -58,9 +54,9 @@ VALUES  ( 2, 10 ),
 DECLARE @customColumn SQLNET = SQLNET::New('(quantity * price).ToString("$#.00")')
 DECLARE @customFilter SQLNET = SQLNET::New('quantity > 3 && price > 0')
 
--- SELECT 9, 6.00, $54.00
--- SELECT 15, 2.00, $30.00
--- SELECT 84, 5.00, $420.00
+-- Select_0: 9, 6.00, $54.00
+-- Select_1: 15, 2.00, $30.00
+-- Select_2: 84, 5.00, $420.00
 SELECT  * ,
         @customColumn.ValueInt('quantity', Quantity).Val('price', Price).EvalString()
 FROM    @items
