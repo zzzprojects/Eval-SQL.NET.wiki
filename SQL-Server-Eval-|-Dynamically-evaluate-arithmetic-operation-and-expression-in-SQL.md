@@ -7,9 +7,9 @@
 - <a href="#conclusion">Conclusion</a>
 
 ## Introduction
-Evaluating arithmetic statements in SQL Server is a common subject. There are several reasons why an “Eval” function like JavaScript could be useful in SQL such as evaluating trusted user custom report formula.
+How to evaluate an arithmetic expression in SQL Server is a common subject. There are several reasons why an "Eval" function like JavaScript could be useful in SQL such as evaluating trusted user custom report formula.
 
-There exists multiple partial solutions like using “EXEC(Transact-SQL)” that are limited, cannot be used inside SELECT statement and lead to SQL Injection or use of homemade functions which, most of time, fail at supporting simple operator priority and parenthesis.
+Multiple partial solutions exists like using “EXEC(Transact-SQL)” that are limited, cannot be used inside SELECT statement and lead to SQL Injection or use of homemade functions which, most of time, fail at supporting simple operator priority and parenthesis.
 
 **SQL Eval.NET** is a complete solution which, not only lets you evaluate dynamic arithmetic expression, but lets you use the full C# language directly in T-SQL stored procedures, functions and triggers.
 
