@@ -141,7 +141,7 @@ Eval SQL.NET can really be seen in SQL Server as the function “eval()” equiv
 - Access to C# keywords
 - Access to C# objects
 
-Getting better performance then User-Defined Function (UDF) and Table-Valued Function (TVF) is the Icing on the Cake!
+Getting better performance than User-Defined Function (UDF) and Table-Valued Function (TVF) is the Icing on the Cake!
 
 <a href="https://twitter.com/zzzprojects" target="_blank"><img src="http://www.zzzprojects.com/images/twitter_follow.png" alt="Twitter Follow" height="24" /></a>
 <a href="https://www.facebook.com/zzzprojects/" target="_blank"><img src="http://www.zzzprojects.com/images/facebook_like.png" alt="Facebook Like" height="24" /></a>
