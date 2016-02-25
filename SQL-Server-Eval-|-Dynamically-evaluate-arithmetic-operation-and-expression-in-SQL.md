@@ -39,7 +39,7 @@ You need to execute a dynamic arithmetic operation specified by a trusted user o
 - Custom rule validation
 
 ##### Solution
-Eval SQL.NET supports C# operators including operators precedence and parenthesis.
+Eval SQL.NET supports all C# operators including operators precedence and parenthesis.
 
 ```sql
 DECLARE @items TABLE (Quantity INT, Price MONEY)
