@@ -90,7 +90,7 @@ switch(x)
 	case 3: return y * z;
 	default: return Convert.ToInt32(y ^^ z); // Pow
 }
-   ').Val('x', @x).Val('y', @y).Val('z', @z).EvalInt()
+   ').ValueInt('x', @x).ValueInt('y', @y).ValueInt('z', @z).EvalInt()
 
         SELECT  @result
     END
