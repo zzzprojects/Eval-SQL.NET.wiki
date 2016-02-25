@@ -110,7 +110,7 @@ EXEC Select_Switch 4, 2, 3
 
 ### SQL Eval - Framework class Library
 ##### Problem
-You need to execute a code and you know this can be easily done with C# object:
+You have a complex SQL and you know C# Syntax could improve the **Readability** and **Maintainability** of the code.
 - Regex
 - DirectoryInfo / FileInfo
 - String.Format
