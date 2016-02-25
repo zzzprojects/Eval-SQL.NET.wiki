@@ -64,13 +64,17 @@ WHERE   @customFilter.ValueInt('quantity', Quantity).Val('price', Price).EvalBit
 ```
 ### SQL Eval - Dynamic Expression
 ##### Problem
-You need to execute a SQL expression dynamically which requires more than only arithmetic operator:
+You need to evaluate and execute a dynamic SQL expression which requires more than basic arithmetic operators
 - if/else
 - switch/case
 - try/catch
 
 ##### Solution
-Eval SQL.NET supports C# keywords and features including generic type, lambda expression and LINQ.
+Eval SQL.NET supports almost all C# keywords and features including:
+- Anonymous Type
+- Generic Type
+- Lambda Expression
+- LINQ
 
 ```sql
 CREATE PROCEDURE [dbo].[Select_Switch] @x INT, @y INT, @z INT
