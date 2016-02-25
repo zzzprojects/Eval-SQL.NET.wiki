@@ -1,7 +1,7 @@
 ## Contents
 - <a href="#introduction">Introduction</a>
 - <a href="#features">Features</a>
-   - <a href="#sql-eval---arithmeticmath-operation">SQL Eval - Arithmetic/Math Operation</a>
+   - <a href="#sql-eval---arithmetic--math-operation">SQL Eval - Arithmetic / Math Operation</a>
    - <a href="#sql-eval---dynamic-expression">SQL Eval - Dynamic Expression</a>
    - <a href="#sql-eval---framework-class-library">SQL Eval - Framework class Library</a>
 - <a href="#conclusion">Conclusion</a>
@@ -31,7 +31,7 @@ FROM    @tableFormula
 - <a href="#sql-eval---dynamic-expression">SQL Eval - Dynamic Expression</a>
 - <a href="#sql-eval---framework-class-library">SQL Eval - Framework class Library</a>
 
-### SQL Eval - Arithmetic/Math Operation
+### SQL Eval - Arithmetic / Math Operation
 ##### Problem
 You need to evaluate and execute a dynamic arithmetic operation specified by a trusted user or check a dynamic rule:
 - Dynamic report calculation field
