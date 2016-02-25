@@ -14,10 +14,7 @@ Multiple partial solutions exists like using "EXEC(Transact-SQL)" which is limit
 **SQL Eval.NET** is a complete solution which, not only lets you evaluate dynamic arithmetic expression, but lets you use the full C# language directly in T-SQL stored procedures, functions and triggers.
 
 ```sql
-DECLARE @tableFormula TABLE
-    (
-      Formula VARCHAR(255), X INT, Y INT, Z INT
-    )
+DECLARE @tableFormula TABLE (Formula VARCHAR(255), X INT, Y INT, Z INT)
 
 INSERT  INTO @tableFormula
 VALUES  ( 'x+y*z', 1, 2, 3 ),
