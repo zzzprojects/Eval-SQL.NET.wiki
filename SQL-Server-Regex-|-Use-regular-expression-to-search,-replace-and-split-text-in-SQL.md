@@ -178,6 +178,14 @@ SELECT  *
 FROM    dbo.SQLNET_EvalTVF_1(@sqlnet.ValueString('input', @s))
 ```
 
+##### Discussion
+If you are currently using an fn_split User-Defined Functions (UDF), this benchmark will probably make change your mind!
+
+| Methods       | 1,000 rows | 10,000 rows | 100,000 rows | 1,000,000 rows |
+| ------------- | ---------: | ----------: | -----------: | -------------: |
+|Eval SQL.NET   | 4 ms       | 13 ms       | 160 ms       | 1,650 ms       |
+|fn_split (TVF) | 100 ms     | 625 ms      | 5,500 ms     | 55,000 ms      |
+
 ## Conclusion
 **Eval SQL.NET** offers all advanced C# regular expression features in T-SQL statements and search conditions. Even more, you can use C# syntax to return from SQL what you really want and not only the regex result.
 
