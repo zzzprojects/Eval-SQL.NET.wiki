@@ -110,13 +110,13 @@ EXEC Select_Switch 4, 2, 3
 
 ### SQL Eval - Framework class Library
 ##### Problem
-You have a complex SQL and you know C# Syntax could improve the **Readability** and **Maintainability** of the code.
+You have a complex SQL and you know C# Syntax could make this problem very easy
 - Regex
 - DirectoryInfo / FileInfo
 - String.Format
 
 ##### Solution
-Eval SQL.NET supports all [.NET framework class libraries](https://msdn.microsoft.com/en-us/library/gg145045.aspx) (FCL) that are supported by [SQL CLR Framework Libraries](https://msdn.microsoft.com/en-us/library/ms403279.aspx).
+Eval SQL.NET improve **readability** and **maintainability** of complex SQL. It supports all [.NET framework class libraries](https://msdn.microsoft.com/en-us/library/gg145045.aspx) (FCL) that are supported by [SQL CLR Framework Libraries](https://msdn.microsoft.com/en-us/library/ms403279.aspx).
 
 ```sql
 CREATE FUNCTION [dbo].[fn_Split]
