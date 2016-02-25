@@ -16,15 +16,11 @@ There exists multiple partial solutions like using “EXEC(Transact-SQL)” that
 ```sql
 DECLARE @tableFormula TABLE
     (
-      Formula VARCHAR(255) ,
-      X INT ,
-      Y INT ,
-      Z INT
+      Formula VARCHAR(255), X INT, Y INT, Z INT
     )
 
 INSERT  INTO @tableFormula
-VALUES  ( 'x+y*z', 1, 2, 3 ),
-        ( '(x+y)*z', 1, 2, 3 )
+VALUES  ( 'x+y*z', 1, 2, 3 ), ( '(x+y)*z', 1, 2, 3 )
 
 -- SELECT 7
 -- SELECT 9
