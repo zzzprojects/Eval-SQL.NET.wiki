@@ -33,10 +33,10 @@ FROM    @tableFormula
 
 ### SQL Eval - Arithmetic Operation
 ##### Problem
-You need to evaluate and execute a dynamic arithmetic operation specified by a trusted user or check a custom rule:
-- Custom report calculation field
-- Custom report query filter
-- Custom rule validation
+You need to evaluate and execute a dynamic arithmetic operation specified by a trusted user or check a dynamic rule:
+- Dynamic report calculation field
+- Dynamic report query filter
+- Dynamic rule validation
 
 ##### Solution
 Eval SQL.NET supports all C# operators including operators precedence and parenthesis.
