@@ -33,7 +33,7 @@ FROM    @tableFormula
 
 ### SQL Eval - Arithmetic / Math Expression
 ##### Problem
-You need to evaluate and execute a dynamic arithmetic operation specified by a trusted user or check a dynamic rule:
+You need to evaluate a dynamic arithmetic operation specified by a trusted user or check a dynamic rule:
 - Dynamic report calculation field
 - Dynamic report query filter
 - Dynamic rule validation
