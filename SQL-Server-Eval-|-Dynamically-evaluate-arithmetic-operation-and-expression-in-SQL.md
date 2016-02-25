@@ -20,7 +20,8 @@ DECLARE @tableFormula TABLE
     )
 
 INSERT  INTO @tableFormula
-VALUES  ( 'x+y*z', 1, 2, 3 ), ( '(x+y)*z', 1, 2, 3 )
+VALUES  ( 'x+y*z', 1, 2, 3 ), 
+        ( '(x+y)*z', 1, 2, 3 )
 
 -- Result: 7, 9
 SELECT  SQLNET::New(Formula).ValueInt('x', X).ValueInt('y', Y).ValueInt('z', Z).EvalInt()
