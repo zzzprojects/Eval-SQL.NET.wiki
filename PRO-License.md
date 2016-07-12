@@ -24,3 +24,12 @@ BEGIN
 	SELECT @isValid
 END
 ```
+
+_We recommend to always re-install the Eval-SQL.NET Script after enabling the license to ensure everything work if the server restart._
+
+You can verify if the license is valid with the following command
+
+```sql
+-- RETURN 1 if the license is valid.
+SELECT SQLNET::AddLicense('[LicenseName]', '[LicenseKey]')
+```
