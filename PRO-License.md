@@ -1,5 +1,5 @@
 Features | PRO Version
------------- | :-------------: | :-------------:
+------------ | :-------------: |
 Maximum Characters | Unlimited
 Commercial License | Yes
 Support & Upgrades (1 year) | Yes
