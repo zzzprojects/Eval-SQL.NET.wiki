@@ -1,3 +1,5 @@
+# Documentation moved [here](http://eval-sql.net/faq)
+
 ## Frequently Asked Questions
  - Bug Fixing
  - Namespace
