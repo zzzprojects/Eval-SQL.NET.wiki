@@ -1,3 +1,6 @@
+# Documentation moved [here](http://eval-sql.net/options)
+
+
 ## AutoDispose()
 AutoDispose object and delegate from the cache after the code has been evaluated.
 
