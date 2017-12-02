@@ -1,4 +1,4 @@
-Documentation moved [here](http://eval-sql.net/overview)
+# Documentation moved [here](http://eval-sql.net/overview)
 
 ## Contents
 - <a href="#introduction">Introduction</a>
