@@ -1,3 +1,5 @@
+# Documentation moved [here](http://eval-sql.net/tutorials)
+
 ## Contents
 - Disposing
 - Looping
