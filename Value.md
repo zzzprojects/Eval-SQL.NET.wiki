@@ -1,3 +1,5 @@
+# Documentation moved [here](http://eval-sql.net/value)
+
 ## Value
 Add or update a value associated with the specified key.
 - Val | Value (SQL_Variant)
