@@ -1,3 +1,6 @@
+# Documentation moved [here](http://eval-sql.net/configuration)
+
+
 ## Configuration
 Optional stored procedure for License and Configuration
 
