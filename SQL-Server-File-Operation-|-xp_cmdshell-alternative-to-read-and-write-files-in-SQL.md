@@ -1,3 +1,5 @@
+# Documentation moved [here](http://eval-sql.net/sql-server-file-operation)
+
 ## Contents
 - <a href="#introduction">Introduction</a>
 - <a href="#features">Features</a>
