@@ -1,3 +1,5 @@
+# Documentation moved [here](http://eval-sql.net/licensing)
+
 Features | PRO Version
 ------------ | :-------------: |
 Maximum Characters | Unlimited
