@@ -1,3 +1,5 @@
+# Documentation moved [here](http://eval-sql.net/eval)
+
 ## Eval
 Evaluate the code or expression and return the result.
 - Eval
